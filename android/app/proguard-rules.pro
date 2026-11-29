@@ -8,3 +8,5 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 -dontwarn com.google.androidgamesdk.**
+# Flutter references Play Core only for deferred components, which this app does not use.
+-dontwarn com.google.android.play.core.**
