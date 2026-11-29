@@ -42,6 +42,8 @@ Run locally, **outside git**, and store the file safely. Never commit `velora-re
 keytool -genkey -v -keystore velora-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias velora
 ```
 
+Modern `keytool` creates a PKCS12 keystore, which does **not** support a separate key password. Set `KEYSTORE_PASSWORD` and `KEY_PASSWORD` to the same value; otherwise signing fails with `Given final block not properly padded`.
+
 On Windows PowerShell, Base64-encode it with:
 
 ```powershell
