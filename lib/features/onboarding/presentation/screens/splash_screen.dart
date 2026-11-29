@@ -83,14 +83,14 @@ class _SplashMark extends StatelessWidget {
           width: 104,
           height: 104,
           decoration: BoxDecoration(
-            color: AppColors.green.withValues(alpha: 0.08),
+            color: AppColors.accent.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppColors.green, width: 1.5),
+            border: Border.all(color: AppColors.accent, width: 1.5),
           ),
           child: const Icon(
             Icons.pedal_bike_rounded,
             size: 58,
-            color: AppColors.green,
+            color: AppColors.accent,
           ),
         )
         .animate()
@@ -135,7 +135,7 @@ class _SplashRule extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Container(width: 72, height: 2, color: AppColors.green),
+        Container(width: 72, height: 2, color: AppColors.accent),
         const SizedBox(width: 8),
         Container(
           width: 30,

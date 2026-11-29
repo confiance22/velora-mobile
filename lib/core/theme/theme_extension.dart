@@ -69,7 +69,7 @@ extension VeloraThemeX on ThemeData {
         canvasColor: AppColors.lightBlue,
         surfaceColor: AppColors.white,
         borderColor: Color(0x1F080B0D),
-        accentSoft: AppColors.greenSoft,
+        accentSoft: AppColors.accentSoft,
         mutedColor: AppColors.muted,
         cardRadius: 20,
         pillRadius: 999,

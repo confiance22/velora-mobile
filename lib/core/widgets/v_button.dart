@@ -36,12 +36,12 @@ class VButton extends StatelessWidget {
     final background =
         color ??
         (primary
-            ? AppColors.green
+            ? (isDark ? AppColors.accentOnDark : AppColors.black)
             : (isDark ? const Color(0xFF10181D) : AppColors.white));
     final foreground = color != null
         ? AppColors.white
         : (primary
-              ? AppColors.black
+              ? (isDark ? AppColors.black : AppColors.white)
               : (isDark ? AppColors.white : AppColors.black));
 
     final child = SizedBox(

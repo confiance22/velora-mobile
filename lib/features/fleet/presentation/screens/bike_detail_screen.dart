@@ -243,7 +243,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                     '3D LIVE VIEW',
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(
-                                          color: AppColors.green,
+                                          color: AppColors.accent,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 1.2,
                                         ),
@@ -323,7 +323,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                         shape: BoxShape.circle,
                                         border: Border.all(
                                           color: _selectedColor == color
-                                              ? AppColors.greenMint
+                                              ? AppColors.accentOnDark
                                               : Colors.white.withValues(
                                                   alpha: 0.28,
                                                 ),
@@ -444,7 +444,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                             Text(
                               'From ${PriceUtils.format(asyncBike.value!.pricePerHour)}/h',
                               style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(color: AppColors.green),
+                                  ?.copyWith(color: AppColors.accent),
                             ),
                             Text(
                               'No payment required to reserve',
@@ -461,7 +461,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                         ),
                         label: const Text('Book now'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.green,
+                          backgroundColor: AppColors.accent,
                           foregroundColor: AppColors.black,
                           minimumSize: const Size(150, 52),
                           shape: RoundedRectangleBorder(
@@ -535,7 +535,7 @@ class _PriceBlock extends StatelessWidget {
   const _PriceBlock({
     required this.label,
     required this.value,
-    this.accent = AppColors.green,
+    this.accent = AppColors.accent,
   });
 
   final String label;

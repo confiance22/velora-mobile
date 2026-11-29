@@ -318,7 +318,7 @@ class _FilterChip extends StatelessWidget {
         selected: selected,
         onSelected: (_) => onTap(),
         showCheckmark: false,
-        selectedColor: AppColors.green.withValues(alpha: 0.2),
+        selectedColor: AppColors.accent.withValues(alpha: 0.2),
       ),
     );
   }

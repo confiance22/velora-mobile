@@ -17,7 +17,7 @@ class AppCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     final velora = Theme.of(context).velora;
     final markColor = Theme.of(context).brightness == Brightness.dark
-        ? AppColors.greenMint
+        ? AppColors.accentOnDark
         : AppColors.black;
 
     return DecoratedBox(
@@ -29,7 +29,7 @@ class AppCanvas extends StatelessWidget {
             Positioned(
               top: 0,
               left: 0,
-              child: Container(width: 4, height: 44, color: AppColors.green),
+              child: Container(width: 4, height: 44, color: markColor),
             ),
             Positioned(
               top: 18,

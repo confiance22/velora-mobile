@@ -6,17 +6,16 @@ import 'package:velora_app/core/theme/theme_extension.dart';
 
 /// The VELORA authentication frame.
 ///
-/// Structure is borrowed from the reference login experience: a solid header,
-/// a deep overlap, and one continuous sheet that reaches the bottom edge.
-/// The visual language is deliberately VELORA — hard edges, one green signal,
-/// and no gradients, blobs, blur or glow.
+/// A solid black header, a deep overlap and one continuous sheet that reaches
+/// the bottom edge. The language is flat: black structure, white space and
+/// light-blue wayfinding — no gradients, blobs, blur or glow.
 class VeloraAuthLayout extends StatelessWidget {
   const VeloraAuthLayout({
     super.key,
     required this.header,
     required this.sheet,
-    this.headerHeight = 290,
-    this.overlap = 28,
+    this.headerHeight = 318,
+    this.overlap = 30,
   });
 
   final Widget header;
@@ -27,7 +26,9 @@ class VeloraAuthLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surface = Theme.of(context).velora.surfaceColor;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final top = headerHeight - overlap;
+    final handleColor = isDark ? AppColors.lightBlue : AppColors.black;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -38,6 +39,7 @@ class VeloraAuthLayout extends StatelessWidget {
         systemNavigationBarIconBrightness: Brightness.light,
       ),
       child: Scaffold(
+        backgroundColor: AppColors.black,
         body: LayoutBuilder(
           builder: (context, constraints) {
             final minSheetHeight = constraints.maxHeight - top;
@@ -63,22 +65,27 @@ class VeloraAuthLayout extends StatelessWidget {
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(30),
                           ),
+                          border: Border.all(
+                            color: isDark
+                                ? AppColors.lightBlue.withValues(alpha: 0.08)
+                                : AppColors.black.withValues(alpha: 0.06),
+                          ),
                         ),
                         child: Stack(
                           children: <Widget>[
-                            const Positioned(
-                              top: 0,
+                            Positioned(
+                              top: 14,
                               left: 24,
-                              child: SizedBox(
-                                width: 34,
-                                height: 3,
-                                child: ColoredBox(color: AppColors.green),
+                              child: Container(
+                                width: 36,
+                                height: 4,
+                                color: handleColor,
                               ),
                             ),
                             Padding(
                               padding: const EdgeInsets.fromLTRB(
                                 24,
-                                34,
+                                38,
                                 24,
                                 34,
                               ),
@@ -119,108 +126,165 @@ class VeloraAuthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 22),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return ColoredBox(
+      color: AppColors.black,
+      child: SafeArea(
+        bottom: false,
+        child: Stack(
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                if (onBack != null) ...<Widget>[
-                  IconButton(
-                    onPressed: onBack,
-                    icon: const Icon(Icons.arrow_back_rounded, size: 19),
-                    tooltip: 'Back',
-                    style: IconButton.styleFrom(
-                      fixedSize: const Size(38, 38),
-                      foregroundColor: AppColors.lightBlue,
-                      side: BorderSide(
-                        color: AppColors.lightBlue.withValues(alpha: 0.28),
+            const _HeaderGrid(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      if (onBack != null) ...<Widget>[
+                        IconButton(
+                          onPressed: onBack,
+                          icon: const Icon(
+                            Icons.arrow_back_rounded,
+                            size: 19,
+                            color: AppColors.lightBlue,
+                          ),
+                          tooltip: 'Back',
+                          style: IconButton.styleFrom(
+                            fixedSize: const Size(40, 40),
+                            side: BorderSide(
+                              color: AppColors.lightBlue.withValues(
+                                alpha: 0.28,
+                              ),
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      const VeloraAuthBrandMark(),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: AppColors.lightBlue.withValues(alpha: 0.26),
+                          ),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          step,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: AppColors.lightBlue.withValues(alpha: 0.82),
+                            fontSize: 9,
+                            letterSpacing: 1.4,
+                          ),
+                        ),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
-                ],
-                const VeloraAuthBrandMark(),
-                const Spacer(),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.lightBlue.withValues(alpha: 0.26),
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    step,
+                  const Spacer(),
+                  Text(
+                    eyebrow.toUpperCase(),
                     style: textTheme.labelSmall?.copyWith(
                       color: AppColors.lightBlue,
-                      fontSize: 9,
-                      letterSpacing: 1.4,
+                      fontSize: 10,
+                      letterSpacing: 2.2,
                     ),
                   ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            Text(
-              eyebrow.toUpperCase(),
-              style: textTheme.labelSmall?.copyWith(
-                color: AppColors.greenMint,
-                fontSize: 10,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              maxLines: 2,
-              style: textTheme.displaySmall?.copyWith(
-                color: AppColors.white,
-                fontSize: 32,
-                height: 1.03,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              subtitle,
-              maxLines: 2,
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.lightBlue.withValues(alpha: 0.76),
-                fontSize: 13.5,
-                height: 1.35,
-              ),
-            ),
-            const SizedBox(height: 18),
-            Row(
-              children: <Widget>[
-                Container(width: 32, height: 3, color: AppColors.green),
-                const SizedBox(width: 6),
-                Container(
-                  width: 10,
-                  height: 3,
-                  color: AppColors.lightBlue.withValues(alpha: 0.34),
-                ),
-                const Spacer(),
-                Text(
-                  'RIDE READY',
-                  style: textTheme.labelSmall?.copyWith(
-                    color: AppColors.lightBlue.withValues(alpha: 0.55),
-                    fontSize: 9,
-                    letterSpacing: 1.4,
+                  const SizedBox(height: 10),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    style: textTheme.displaySmall?.copyWith(
+                      color: AppColors.white,
+                      fontSize: 35,
+                      fontWeight: FontWeight.w800,
+                      height: 1.02,
+                      letterSpacing: -1.4,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 10),
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.lightBlue.withValues(alpha: 0.76),
+                      fontSize: 13.5,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: <Widget>[
+                      Container(
+                        width: 38,
+                        height: 3,
+                        color: AppColors.lightBlue,
+                      ),
+                      const SizedBox(width: 6),
+                      Container(
+                        width: 10,
+                        height: 3,
+                        color: AppColors.white.withValues(alpha: 0.28),
+                      ),
+                      const Spacer(),
+                      Text(
+                        'RIDE READY',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: AppColors.lightBlue.withValues(alpha: 0.6),
+                          fontSize: 9,
+                          letterSpacing: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _HeaderGrid extends StatelessWidget {
+  const _HeaderGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    final line = AppColors.lightBlue.withValues(alpha: 0.08);
+    return IgnorePointer(
+      child: Stack(
+        children: <Widget>[
+          Positioned(
+            right: 42,
+            top: 0,
+            bottom: 0,
+            child: Container(width: 1, color: line),
+          ),
+          Positioned(
+            right: 82,
+            top: 0,
+            bottom: 0,
+            child: Container(width: 1, color: line),
+          ),
+          Positioned(
+            right: 0,
+            bottom: 64,
+            child: Container(width: 128, height: 1, color: line),
+          ),
+          Positioned(
+            right: 0,
+            bottom: 104,
+            child: Container(width: 82, height: 1, color: line),
+          ),
+        ],
       ),
     );
   }
@@ -236,16 +300,18 @@ class VeloraAuthBrandMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
-          width: 34,
-          height: 34,
+          width: 40,
+          height: 40,
           decoration: BoxDecoration(
-            color: AppColors.green,
-            borderRadius: BorderRadius.circular(9),
+            border: Border.all(
+              color: AppColors.lightBlue.withValues(alpha: 0.7),
+            ),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: const Icon(
             Icons.pedal_bike_rounded,
-            size: 20,
-            color: AppColors.black,
+            size: 21,
+            color: AppColors.lightBlue,
           ),
         ),
         const SizedBox(width: 10),
@@ -283,14 +349,21 @@ class VeloraAuthSectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final textTheme = Theme.of(context).textTheme;
+    final dot = isDark ? AppColors.lightBlue : AppColors.black;
+
     return Row(
       children: <Widget>[
-        Container(width: 6, height: 6, color: AppColors.green),
-        const SizedBox(width: 9),
+        Container(width: 8, height: 8, color: dot),
+        const SizedBox(width: 10),
         Text(
           label.toUpperCase(),
-          style: textTheme.labelSmall?.copyWith(fontSize: 10),
+          style: textTheme.labelSmall?.copyWith(
+            fontSize: 10,
+            color: isDark ? AppColors.lightBlue : AppColors.black,
+            letterSpacing: 1.6,
+          ),
         ),
         const Spacer(),
         if (trailing != null)
@@ -363,7 +436,7 @@ class VeloraAuthAccountLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textTheme = Theme.of(context).textTheme;
-    final actionColor = isDark ? AppColors.greenMint : AppColors.greenDeep;
+    final actionColor = isDark ? AppColors.lightBlue : AppColors.black;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

@@ -75,7 +75,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = selected ? AppColors.greenMint : AppColors.mutedOnDark;
+    final activeColor = selected ? AppColors.lightBlue : AppColors.mutedOnDark;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: onTap,
@@ -84,7 +84,7 @@ class _NavItem extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: selected ? AppColors.green.withValues(alpha: 0.10) : null,
+          color: selected ? AppColors.lightBlue.withValues(alpha: 0.12) : null,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -105,7 +105,7 @@ class _NavItem extends StatelessWidget {
               width: selected ? 16 : 0,
               height: 3,
               decoration: BoxDecoration(
-                color: AppColors.green,
+                color: AppColors.lightBlue,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

@@ -141,7 +141,7 @@ class _RentalsScreenState extends ConsumerState<RentalsScreen> {
                       label: Text(_tabs[index]),
                       selected: _tab == index,
                       showCheckmark: false,
-                      selectedColor: AppColors.green.withValues(alpha: 0.2),
+                      selectedColor: AppColors.accent.withValues(alpha: 0.2),
                       onSelected: (_) {
                         unawaited(HapticFeedback.selectionClick());
                         setState(() => _tab = index);
@@ -247,10 +247,10 @@ class _RentalCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.green.withValues(alpha: 0.12),
+                  color: AppColors.accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.pedal_bike, color: AppColors.green),
+                child: const Icon(Icons.pedal_bike, color: AppColors.accent),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -294,7 +294,7 @@ class _RentalCard extends StatelessWidget {
               Text(
                 PriceUtils.format(booking.totalPrice),
                 style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(color: AppColors.green),
+                    ?.copyWith(color: AppColors.accent),
               ),
               const Spacer(),
               if (onCancel != null)

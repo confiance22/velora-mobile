@@ -21,7 +21,7 @@ class SectionHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Container(width: 3, height: 34, color: AppColors.green),
+        Container(width: 3, height: 34, color: AppColors.accent),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -40,8 +40,8 @@ class SectionHeader extends StatelessWidget {
             onPressed: onAction,
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.greenMint
-                  : AppColors.greenDeep,
+                  ? AppColors.accentOnDark
+                  : AppColors.accentDeep,
             ),
             child: Text(action!),
           ),

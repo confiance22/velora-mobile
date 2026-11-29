@@ -27,14 +27,14 @@ class NotFoundScreen extends StatelessWidget {
                       width: 92,
                       height: 92,
                       decoration: BoxDecoration(
-                        color: AppColors.greenDeep.withValues(alpha: 0.12),
+                        color: AppColors.accentDeep.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppColors.greenDeep),
+                        border: Border.all(color: AppColors.accentDeep),
                       ),
                       child: const Icon(
                         Icons.explore_off,
                         size: 46,
-                        color: AppColors.greenDeep,
+                        color: AppColors.accentDeep,
                       ),
                     ),
                     const SizedBox(height: 20),

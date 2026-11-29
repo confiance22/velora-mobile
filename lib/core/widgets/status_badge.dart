@@ -17,7 +17,7 @@ class StatusBadge extends StatelessWidget {
         isDark ? AppColors.warningOnDark : AppColors.warning,
       BookingStatus.confirmed => isDark ? AppColors.blue : AppColors.blueDeep,
       BookingStatus.active =>
-        isDark ? AppColors.greenMint : AppColors.greenDeep,
+        isDark ? AppColors.accentOnDark : AppColors.accentDeep,
       BookingStatus.completed =>
         isDark ? AppColors.successOnDark : AppColors.success,
       BookingStatus.cancelled =>

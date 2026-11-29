@@ -29,7 +29,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Find your ride',
       body: 'Explore city, mountain and electric bikes with live availability and transparent pricing.',
       icon: Icons.pedal_bike_rounded,
-      color: AppColors.green,
+      color: AppColors.accent,
     ),
     _Slide(
       title: 'Book in seconds',
@@ -41,7 +41,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Ride electric',
       body: 'Unlock premium bikes, manage every rental, and cancel before your ride starts.',
       icon: Icons.flash_on_rounded,
-      color: AppColors.greenDeep,
+      color: AppColors.accentDeep,
     ),
   ];
 
@@ -95,7 +95,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       height: 8,
                       decoration: BoxDecoration(
                         color: i == _page
-                            ? AppColors.green
+                            ? AppColors.accent
                             : Theme.of(context).colorScheme.onSurfaceVariant
                                   .withValues(alpha: 0.4),
                         borderRadius: BorderRadius.circular(999),
@@ -188,7 +188,7 @@ class _OnboardingPage extends StatelessWidget {
                         child: SizedBox(
                           width: 22,
                           height: 3,
-                          child: ColoredBox(color: AppColors.green),
+                          child: ColoredBox(color: AppColors.accent),
                         ),
                       ),
                       Icon(slide.icon, size: 116, color: slide.color),

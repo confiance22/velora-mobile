@@ -52,7 +52,7 @@ class PageHeader extends StatelessWidget {
             width: 8,
             height: 8,
             margin: const EdgeInsets.only(bottom: 8),
-            color: AppColors.green,
+            color: AppColors.accent,
           ),
       ],
     );

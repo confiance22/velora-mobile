@@ -20,7 +20,7 @@ class OfflineBanner extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
               child: Row(
                 children: <Widget>[
-                  Container(width: 7, height: 7, color: AppColors.green),
+                  Container(width: 7, height: 7, color: AppColors.accent),
                   const SizedBox(width: 10),
                   const Icon(
                     Icons.wifi_off,

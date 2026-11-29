@@ -59,7 +59,7 @@ class BikeCard extends StatelessWidget {
                               errorWidget: (_, _, _) => const Icon(
                                 Icons.pedal_bike,
                                 size: 64,
-                                color: AppColors.greenDeep,
+                                color: AppColors.accentDeep,
                               ),
                             )
                           : Icon(Icons.pedal_bike, size: 68, color: accent),
@@ -107,8 +107,8 @@ class BikeCard extends StatelessWidget {
                         '${PriceUtils.format(bike.pricePerHour)}/h',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).brightness == Brightness.dark
-                              ? AppColors.greenMint
-                              : AppColors.greenDeep,
+                              ? AppColors.accentOnDark
+                              : AppColors.accentDeep,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

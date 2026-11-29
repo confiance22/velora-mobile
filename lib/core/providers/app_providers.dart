@@ -25,7 +25,7 @@ final themeModeProvider = StateNotifierProvider<ThemeModeController, ThemeMode>(
 );
 
 class ThemeModeController extends StateNotifier<ThemeMode> {
-  ThemeModeController(this._storage) : super(ThemeMode.dark);
+  ThemeModeController(this._storage) : super(ThemeMode.light);
 
   final AppStorage _storage;
 
@@ -34,7 +34,7 @@ class ThemeModeController extends StateNotifier<ThemeMode> {
     state = switch (value) {
       'light' => ThemeMode.light,
       'system' => ThemeMode.system,
-      _ => ThemeMode.dark,
+      _ => ThemeMode.light,
     };
   }
 

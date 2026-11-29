@@ -78,7 +78,7 @@ class HomeScreen extends ConsumerWidget {
                           _greeting(),
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                                color: AppColors.green,
+                                color: AppColors.accent,
                                 letterSpacing: 2,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -233,7 +233,7 @@ class HomeScreen extends ConsumerWidget {
                           padding: const EdgeInsets.all(14),
                           child: Column(
                             children: <Widget>[
-                              Icon(step.$3, color: AppColors.green, size: 22),
+                              Icon(step.$3, color: AppColors.accent, size: 22),
                               const SizedBox(height: 8),
                               Text(
                                 step.$1,
@@ -314,7 +314,7 @@ class _FeaturedBikeCard extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.green,
+                        color: AppColors.accent,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
@@ -355,7 +355,7 @@ class _FeaturedBikeCard extends StatelessWidget {
                   ),
                   const Icon(
                     Icons.arrow_forward_rounded,
-                    color: AppColors.green,
+                    color: AppColors.accent,
                   ),
                 ],
               ),
@@ -387,7 +387,7 @@ class _QuickFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ActionChip(
-      avatar: Icon(icon, size: 17, color: AppColors.green),
+      avatar: Icon(icon, size: 17, color: AppColors.accent),
       label: Text(label),
       onPressed: onTap,
     );
@@ -441,7 +441,7 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
 
     return SurfaceCard(
       padding: const EdgeInsets.all(18),
-      accentColor: AppColors.green.withValues(alpha: 0.3),
+      accentColor: AppColors.accent.withValues(alpha: 0.3),
       onTap: () => context.go('/rentals'),
       child: Row(
         children: <Widget>[
@@ -449,12 +449,12 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: AppColors.green.withValues(alpha: 0.14),
+              color: AppColors.accent.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(
               active ? Icons.flash_on : Icons.schedule,
-              color: AppColors.green,
+              color: AppColors.accent,
             ),
           ),
           const SizedBox(width: 14),
@@ -483,7 +483,7 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
           Text(
             countdown,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.green,
+              color: AppColors.accent,
               fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),

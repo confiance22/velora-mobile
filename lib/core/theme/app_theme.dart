@@ -20,22 +20,24 @@ class AppTheme {
 
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: AppColors.green,
+          seedColor: AppColors.black,
           brightness: brightness,
-          primary: AppColors.green,
-          onPrimary: AppColors.black,
-          secondary: isDark ? AppColors.blue : AppColors.blueDeep,
+          primary: isDark ? AppColors.accentOnDark : AppColors.black,
+          onPrimary: isDark ? AppColors.black : AppColors.white,
+          secondary: isDark ? AppColors.lightBlue : AppColors.accentDeep,
           onSecondary: isDark ? AppColors.black : AppColors.white,
           error: isDark ? AppColors.errorOnDark : AppColors.error,
           surface: surface,
           onSurface: onSurface,
           surfaceTint: Colors.transparent,
         ).copyWith(
-          primaryContainer: AppColors.greenSoft,
-          onPrimaryContainer: AppColors.greenDeep,
+          primaryContainer: isDark
+              ? const Color(0xFF162128)
+              : AppColors.lightBlue,
+          onPrimaryContainer: isDark ? AppColors.accentOnDark : AppColors.black,
           secondaryContainer: AppColors.lightBlue,
           onSecondaryContainer: AppColors.black,
-          tertiary: isDark ? AppColors.greenMint : AppColors.greenDeep,
+          tertiary: isDark ? AppColors.accentOnDark : AppColors.accentDeep,
           onTertiary: isDark ? AppColors.black : AppColors.white,
           surfaceContainerHighest: isDark ? const Color(0xFF162128) : surface,
           onSurfaceVariant: muted,
@@ -45,7 +47,7 @@ class AppTheme {
               : const Color(0x14080B0D),
           inverseSurface: isDark ? AppColors.white : AppColors.black,
           onInverseSurface: isDark ? AppColors.black : AppColors.white,
-          inversePrimary: AppColors.greenMint,
+          inversePrimary: isDark ? AppColors.black : AppColors.accentOnDark,
           shadow: AppColors.black,
           scrim: AppColors.black,
         );
@@ -116,7 +118,7 @@ class AppTheme {
           fontSize: 10,
           fontWeight: FontWeight.w800,
           letterSpacing: 1.6,
-          color: isDark ? AppColors.greenMint : AppColors.greenDeep,
+          color: isDark ? AppColors.accentOnDark : AppColors.accentDeep,
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -162,7 +164,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.green, width: 2),
+          borderSide: const BorderSide(color: AppColors.accent, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -180,8 +182,8 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.green,
-          foregroundColor: AppColors.black,
+          backgroundColor: isDark ? AppColors.accentOnDark : AppColors.black,
+          foregroundColor: isDark ? AppColors.black : AppColors.white,
           elevation: 0,
           minimumSize: const Size.fromHeight(54),
           shape: RoundedRectangleBorder(
@@ -192,8 +194,8 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.green,
-          foregroundColor: AppColors.black,
+          backgroundColor: isDark ? AppColors.accentOnDark : AppColors.black,
+          foregroundColor: isDark ? AppColors.black : AppColors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -218,8 +220,8 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: isDark ? const Color(0xFF10181D) : AppColors.white,
-        selectedColor: isDark ? AppColors.greenDeep : AppColors.greenSoft,
-        checkmarkColor: isDark ? AppColors.white : AppColors.greenDeep,
+        selectedColor: isDark ? AppColors.accentDeep : AppColors.accentSoft,
+        checkmarkColor: isDark ? AppColors.white : AppColors.accentDeep,
         side: BorderSide(color: border),
         labelStyle: bodyFont(
           fontSize: 12,
@@ -229,20 +231,22 @@ class AppTheme {
         secondaryLabelStyle: bodyFont(
           fontSize: 12,
           fontWeight: FontWeight.w700,
-          color: isDark ? AppColors.white : AppColors.greenDeep,
+          color: isDark ? AppColors.white : AppColors.accentDeep,
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? AppColors.green
-              : (isDark ? AppColors.blue : AppColors.white),
+              ? (isDark ? AppColors.accentOnDark : AppColors.black)
+              : (isDark ? AppColors.mutedOnDark : AppColors.white),
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? AppColors.greenDeep.withValues(alpha: 0.5)
-              : (isDark ? const Color(0xFF26343C) : AppColors.blue),
+              ? (isDark
+                    ? AppColors.accentOnDark.withValues(alpha: 0.42)
+                    : AppColors.blue)
+              : (isDark ? const Color(0xFF26343C) : AppColors.lightBlue),
         ),
       ),
       dividerTheme: DividerThemeData(color: border, space: 1, thickness: 1),
@@ -251,7 +255,7 @@ class AppTheme {
           canvasColor: canvas,
           surfaceColor: surface,
           borderColor: border,
-          accentSoft: isDark ? AppColors.greenDeep : AppColors.greenSoft,
+          accentSoft: isDark ? AppColors.accentDeep : AppColors.accentSoft,
           mutedColor: muted,
           cardRadius: 20,
           pillRadius: 999,

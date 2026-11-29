@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +55,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (error != null) showVeloraToast(context, error, error: true);
   }
 
+  void _fillDemo({required bool admin}) {
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _email.text = admin ? 'admin@velora.com' : 'demo@velora.com';
+      _password.text = admin ? 'Admin@123' : 'Rider@123';
+    });
+    _formKey.currentState?.validate();
+  }
+
   Future<void> _requestPasswordReset() async {
     final uri = Uri.parse(
       'mailto:support@velora.com?subject=VELORA%20password%20reset',
@@ -76,6 +88,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(authControllerProvider);
     final reduced = MotionUtils.reduced(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final linkColor = isDark ? AppColors.lightBlue : AppColors.black;
 
     return VeloraAuthLayout(
       header: const VeloraAuthHeader(
@@ -93,6 +107,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const VeloraAuthSectionLabel(
                       label: 'Secure sign in',
                       trailing: 'MEMBERS ONLY',
+                    ),
+                    const SizedBox(height: 16),
+                    _DemoAccess(
+                      onRider: () => _fillDemo(admin: false),
+                      onAdmin: () => _fillDemo(admin: true),
                     ),
                     const SizedBox(height: 20),
                     VTextField(
@@ -128,10 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         TextButton(
                           onPressed: _requestPasswordReset,
                           style: TextButton.styleFrom(
-                            foregroundColor:
-                                Theme.of(context).brightness == Brightness.dark
-                                ? AppColors.greenMint
-                                : AppColors.greenDeep,
+                            foregroundColor: linkColor,
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -140,6 +156,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             'Forgot password?',
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
+                                  color: linkColor,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12.5,
                                 ),
@@ -182,6 +199,63 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 }
 
+class _DemoAccess extends StatelessWidget {
+  const _DemoAccess({required this.onRider, required this.onAdmin});
+
+  final VoidCallback onRider;
+  final VoidCallback onAdmin;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final background = isDark ? const Color(0xFF162128) : AppColors.lightBlue;
+    final border = isDark
+        ? AppColors.lightBlue.withValues(alpha: 0.18)
+        : AppColors.black.withValues(alpha: 0.08);
+    final ink = isDark ? AppColors.lightBlue : AppColors.black;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(Icons.bolt_rounded, size: 17, color: ink),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              'Try a demo account',
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: ink, fontWeight: FontWeight.w700),
+            ),
+          ),
+          TextButton(
+            onPressed: onRider,
+            style: TextButton.styleFrom(
+              foregroundColor: ink,
+              minimumSize: const Size(48, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: const Text('Rider'),
+          ),
+          TextButton(
+            onPressed: onAdmin,
+            style: TextButton.styleFrom(
+              foregroundColor: ink,
+              minimumSize: const Size(48, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: const Text('Admin'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _RememberToggle extends StatelessWidget {
   const _RememberToggle({required this.value, required this.onChanged});
 
@@ -190,30 +264,36 @@ class _RememberToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final active = isDark ? AppColors.lightBlue : AppColors.black;
     final velora = Theme.of(context).velora;
+
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => onChanged(!value),
+      onTap: () {
+        unawaited(HapticFeedback.selectionClick());
+        onChanged(!value);
+      },
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            width: 18,
-            height: 18,
+            width: 19,
+            height: 19,
             decoration: BoxDecoration(
-              color: value ? AppColors.green : Colors.transparent,
+              color: value ? active : Colors.transparent,
               borderRadius: BorderRadius.circular(5),
               border: Border.all(
-                color: value ? AppColors.green : velora.mutedColor,
+                color: value ? active : velora.mutedColor,
                 width: 1.5,
               ),
             ),
             child: value
-                ? const Icon(
+                ? Icon(
                     Icons.check_rounded,
                     size: 13,
-                    color: AppColors.black,
+                    color: isDark ? AppColors.black : AppColors.white,
                   )
                 : null,
           ),

@@ -19,7 +19,7 @@ void showVeloraToast(
           children: <Widget>[
             Icon(
               error ? Icons.error_outline : Icons.check_circle_outline,
-              color: error ? AppColors.errorOnDark : AppColors.greenMint,
+              color: error ? AppColors.errorOnDark : AppColors.accentOnDark,
               size: 20,
             ),
             const SizedBox(width: 10),

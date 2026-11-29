@@ -5,7 +5,7 @@ import 'package:velora_app/core/theme/app_colors.dart';
 class ColorUtils {
   const ColorUtils._();
 
-  static Color fromHex(String? value, {Color fallback = AppColors.greenDeep}) {
+  static Color fromHex(String? value, {Color fallback = AppColors.accentDeep}) {
     if (value == null) return fallback;
     var hex = value.trim().replaceFirst('#', '');
     if (hex.length == 6) hex = 'FF$hex';

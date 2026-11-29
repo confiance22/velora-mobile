@@ -79,7 +79,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
         return Theme(
           data: theme.copyWith(
             colorScheme: theme.colorScheme.copyWith(
-              primary: AppColors.green,
+              primary: AppColors.accent,
               surface: AppColors.lightBlue,
               onSurface: AppColors.white,
             ),
@@ -172,7 +172,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     Text(
                       '${_step + 1}/3',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.green,
+                        color: AppColors.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -190,7 +190,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           height: 4,
                           decoration: BoxDecoration(
                             color: i <= _step
-                                ? AppColors.green
+                                ? AppColors.accent
                                 : const Color(0x2AFFFFFF),
                             borderRadius: BorderRadius.circular(999),
                           ),
@@ -211,7 +211,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: i <= _step
-                                    ? AppColors.green
+                                    ? AppColors.accent
                                     : Theme.of(context)
                                           .colorScheme
                                           .onSurfaceVariant,
@@ -352,20 +352,20 @@ class _ScheduleStep extends StatelessWidget {
                   Theme.of(context).textTheme.titleMedium ?? const TextStyle(),
               leftChevronIcon: const Icon(
                 Icons.chevron_left,
-                color: AppColors.green,
+                color: AppColors.accent,
               ),
               rightChevronIcon: const Icon(
                 Icons.chevron_right,
-                color: AppColors.green,
+                color: AppColors.accent,
               ),
             ),
             calendarStyle: CalendarStyle(
               selectedDecoration: const BoxDecoration(
-                color: AppColors.green,
+                color: AppColors.accent,
                 shape: BoxShape.circle,
               ),
               todayDecoration: BoxDecoration(
-                color: AppColors.greenDeep.withValues(alpha: 0.4),
+                color: AppColors.accentDeep.withValues(alpha: 0.4),
                 shape: BoxShape.circle,
               ),
               defaultTextStyle:
@@ -461,7 +461,7 @@ class _TimeTile extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: <Widget>[
-              const Icon(Icons.access_time, size: 18, color: AppColors.green),
+              const Icon(Icons.access_time, size: 18, color: AppColors.accent),
               const SizedBox(width: 8),
               Text(
                 MaterialLocalizations.of(context).formatTimeOfDay(time),
@@ -594,7 +594,7 @@ class _ReviewStep extends ConsumerWidget {
         ),
         const SizedBox(height: 20),
         SurfaceCard(
-          accentColor: AppColors.green.withValues(alpha: 0.35),
+          accentColor: AppColors.accent.withValues(alpha: 0.35),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -609,14 +609,14 @@ class _ReviewStep extends ConsumerWidget {
                     Text(
                       PriceUtils.format(estimate),
                       style: Theme.of(context).textTheme.displaySmall
-                          ?.copyWith(color: AppColors.green),
+                          ?.copyWith(color: AppColors.accent),
                     ),
                   ],
                 ),
               ),
               const Icon(
                 Icons.receipt_long_outlined,
-                color: AppColors.green,
+                color: AppColors.accent,
                 size: 30,
               ),
             ],
@@ -699,11 +699,11 @@ class _SuccessStep extends StatelessWidget {
             blastDirectionality: BlastDirectionality.explosive,
             shouldLoop: false,
             colors: const <Color>[
-              AppColors.green,
+              AppColors.accent,
               AppColors.blue,
-              AppColors.greenDeep,
-              AppColors.greenMint,
-              AppColors.greenMint,
+              AppColors.accentDeep,
+              AppColors.accentOnDark,
+              AppColors.accentOnDark,
             ],
             numberOfParticles: 26,
             gravity: 0.24,
@@ -718,15 +718,15 @@ class _SuccessStep extends StatelessWidget {
                 height: 104,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.green.withValues(alpha: 0.14),
+                  color: AppColors.accent.withValues(alpha: 0.14),
                   border: Border.all(
-                    color: AppColors.green.withValues(alpha: 0.5),
+                    color: AppColors.accent.withValues(alpha: 0.5),
                   ),
                 ),
                 child: const Icon(
                   Icons.check_rounded,
                   size: 58,
-                  color: AppColors.green,
+                  color: AppColors.accent,
                 ),
               ),
               const SizedBox(height: 24),
