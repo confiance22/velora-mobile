@@ -21,7 +21,7 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
+    return SurfaceCard(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

@@ -46,6 +46,6 @@ extension BikeX on Bike {
 
   List<String> get palette {
     if (colorOptions.isNotEmpty) return colorOptions;
-    return const <String>['#C6FF00', '#00E5FF', '#7C3AED', '#FF5A1F'];
+    return const <String>['#00C46A', '#8ED8FF', '#007A46', '#5CE29A'];
   }
 }

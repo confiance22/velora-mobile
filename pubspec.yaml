@@ -1,7 +1,7 @@
 name: velora_app
 description: "VELORA premium bike rental Android app"
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0
@@ -49,15 +49,15 @@ flutter:
     - assets/images/velora_icon.png
 
 flutter_native_splash:
-  color: "#0B0B14"
-  color_dark: "#0B0B14"
+  color: "#080B0D"
+  color_dark: "#080B0D"
   image: assets/images/velora_splash.png
   android: true
   ios: false
   android_12:
-    color: "#0B0B14"
+    color: "#080B0D"
     image: assets/images/velora_icon.png
-    icon_background_color: "#0B0B14"
+    icon_background_color: "#080B0D"
 
 flutter_launcher_icons:
   android: "launcher_icon"

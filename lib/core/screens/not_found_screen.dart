@@ -14,12 +14,12 @@ class NotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GradientBackground(
+      body: AppCanvas(
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: GlassCard(
+              child: SurfaceCard(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
@@ -27,13 +27,14 @@ class NotFoundScreen extends StatelessWidget {
                       width: 92,
                       height: 92,
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.violet.withValues(alpha: 0.16),
+                        color: AppColors.greenDeep.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColors.greenDeep),
                       ),
                       child: const Icon(
                         Icons.explore_off,
                         size: 46,
-                        color: AppColors.violet,
+                        color: AppColors.greenDeep,
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -45,8 +46,9 @@ class NotFoundScreen extends StatelessWidget {
                     Text(
                       'This route does not exist in VELORA.',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: AppColors.textMuted),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                     if (path != null && path!.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 12),
@@ -54,7 +56,7 @@ class NotFoundScreen extends StatelessWidget {
                         path!,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: AppColors.aqua),
+                            ?.copyWith(color: AppColors.blue),
                       ),
                     ],
                     const SizedBox(height: 24),

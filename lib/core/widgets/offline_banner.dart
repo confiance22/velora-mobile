@@ -13,23 +13,25 @@ class OfflineBanner extends StatelessWidget {
       builder: (context, offline, _) {
         if (!offline) return const SizedBox.shrink();
         return Material(
-          color: AppColors.warning,
+          color: AppColors.black,
           child: SafeArea(
             bottom: false,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
               child: Row(
                 children: <Widget>[
+                  Container(width: 7, height: 7, color: AppColors.green),
+                  const SizedBox(width: 10),
                   const Icon(
                     Icons.wifi_off,
-                    size: 16,
-                    color: AppColors.midnight,
+                    size: 15,
+                    color: AppColors.lightBlue,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Offline — showing the last known data',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.midnight,
+                      color: AppColors.lightBlue,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

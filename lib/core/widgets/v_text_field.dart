@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:velora_app/core/theme/app_colors.dart';
+import 'package:velora_app/core/theme/theme_extension.dart';
 
 class VTextField extends StatefulWidget {
   const VTextField({
@@ -50,7 +50,7 @@ class _VTextFieldState extends State<VTextField> {
         Text(
           widget.label,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: AppColors.textMuted,
+            color: Theme.of(context).velora.mutedColor,
             fontWeight: FontWeight.w600,
           ),
         ),

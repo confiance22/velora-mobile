@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:velora_app/core/theme/app_colors.dart';
+
 class ColorUtils {
   const ColorUtils._();
 
-  static Color fromHex(
-    String? value, {
-    Color fallback = const Color(0xFFC6FF00),
-  }) {
+  static Color fromHex(String? value, {Color fallback = AppColors.greenDeep}) {
     if (value == null) return fallback;
     var hex = value.trim().replaceFirst('#', '');
     if (hex.length == 6) hex = 'FF$hex';

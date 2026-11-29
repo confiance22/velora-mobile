@@ -43,107 +43,112 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final reduced = MotionUtils.reduced(context);
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: <Color>[
-              AppColors.midnight,
-              Color(0xFF111124),
-              AppColors.midnight,
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+    return const Scaffold(
+      body: ColoredBox(
+        color: AppColors.black,
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Stack(
-                alignment: Alignment.center,
-                children: <Widget>[
-                  Container(
-                    width: 128,
-                    height: 128,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: <Color>[
-                          AppColors.lime.withValues(alpha: 0.28),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ).animate().scale(
-                    begin: const Offset(0.4, 0.4),
-                    end: const Offset(1, 1),
-                    duration: reduced ? Duration.zero : 700.ms,
-                    curve: Curves.easeOutBack,
-                  ),
-                  const Icon(
-                        Icons.pedal_bike_rounded,
-                        size: 72,
-                        color: AppColors.lime,
-                      )
-                      .animate(
-                        onPlay: reduced
-                            ? null
-                            : (controller) => controller.repeat(reverse: true),
-                      )
-                      .rotate(
-                        begin: -0.08,
-                        end: 0.08,
-                        duration: reduced ? Duration.zero : 1200.ms,
-                      ),
-                ],
-              ),
-              const SizedBox(height: 22),
+              _SplashMark(),
+              SizedBox(height: 24),
+              _SplashWordmark(),
+              SizedBox(height: 10),
+              _SplashRule(),
+              SizedBox(height: 18),
               Text(
-                    'VELORA',
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      letterSpacing: 8,
-                      color: AppColors.textPrimary,
-                    ),
-                  )
-                  .animate()
-                  .fadeIn(
-                    duration: reduced ? Duration.zero : 500.ms,
-                    delay: 250.ms,
-                  )
-                  .slideY(begin: 0.18, end: 0),
-              const SizedBox(height: 8),
-              Container(
-                width: 180,
-                height: 2,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: <Color>[
-                      Colors.transparent,
-                      AppColors.lime,
-                      AppColors.aqua,
-                      Colors.transparent,
-                    ],
-                  ),
+                'RIDE THE FUTURE',
+                style: TextStyle(
+                  color: AppColors.lightBlue,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 3,
                 ),
-              ).animate().scaleX(
-                begin: 0,
-                end: 1,
-                duration: reduced ? Duration.zero : 800.ms,
-                delay: 450.ms,
-                alignment: Alignment.center,
-              ),
-              const SizedBox(height: 18),
-              Text(
-                'Ride the future',
-                style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(letterSpacing: 3, color: AppColors.textMuted),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SplashMark extends StatelessWidget {
+  const _SplashMark();
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MotionUtils.reduced(context);
+    return Container(
+          width: 104,
+          height: 104,
+          decoration: BoxDecoration(
+            color: AppColors.green.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppColors.green, width: 1.5),
+          ),
+          child: const Icon(
+            Icons.pedal_bike_rounded,
+            size: 58,
+            color: AppColors.green,
+          ),
+        )
+        .animate()
+        .scale(
+          begin: const Offset(0.86, 0.86),
+          end: const Offset(1, 1),
+          duration: reduced ? Duration.zero : 620.ms,
+          curve: Curves.easeOutBack,
+        )
+        .fadeIn(duration: reduced ? Duration.zero : 320.ms);
+  }
+}
+
+class _SplashWordmark extends StatelessWidget {
+  const _SplashWordmark();
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MotionUtils.reduced(context);
+    return Text(
+          'VELORA',
+          style: Theme.of(context).textTheme.displaySmall
+              ?.copyWith(letterSpacing: 8, color: AppColors.white),
+        )
+        .animate()
+        .fadeIn(duration: reduced ? Duration.zero : 420.ms, delay: 180.ms)
+        .slideY(
+          begin: reduced ? 0 : 0.16,
+          end: 0,
+          duration: reduced ? Duration.zero : 420.ms,
+          delay: 180.ms,
+        );
+  }
+}
+
+class _SplashRule extends StatelessWidget {
+  const _SplashRule();
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MotionUtils.reduced(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(width: 72, height: 2, color: AppColors.green),
+        const SizedBox(width: 8),
+        Container(
+          width: 30,
+          height: 2,
+          color: AppColors.blue.withValues(alpha: 0.8),
+        ),
+      ],
+    ).animate().scaleX(
+      begin: 0,
+      end: 1,
+      duration: reduced ? Duration.zero : 620.ms,
+      delay: 320.ms,
+      alignment: Alignment.center,
     );
   }
 }

@@ -79,9 +79,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
         return Theme(
           data: theme.copyWith(
             colorScheme: theme.colorScheme.copyWith(
-              primary: AppColors.lime,
-              surface: AppColors.surface,
-              onSurface: AppColors.textPrimary,
+              primary: AppColors.green,
+              surface: AppColors.lightBlue,
+              onSurface: AppColors.white,
             ),
           ),
           child: child ?? const SizedBox.shrink(),
@@ -150,7 +150,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     final reduced = MotionUtils.reduced(context);
 
     return Scaffold(
-      body: GradientBackground(
+      body: AppCanvas(
         child: SafeArea(
           child: Column(
             children: <Widget>[
@@ -172,7 +172,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     Text(
                       '${_step + 1}/3',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.lime,
+                        color: AppColors.green,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -190,7 +190,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           height: 4,
                           decoration: BoxDecoration(
                             color: i <= _step
-                                ? AppColors.lime
+                                ? AppColors.green
                                 : const Color(0x2AFFFFFF),
                             borderRadius: BorderRadius.circular(999),
                           ),
@@ -211,8 +211,10 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: i <= _step
-                                    ? AppColors.lime
-                                    : AppColors.textMuted,
+                                    ? AppColors.green
+                                    : Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
                                 fontSize: 10,
                               ),
                         ),
@@ -332,7 +334,7 @@ class _ScheduleStep extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
       children: <Widget>[
-        GlassCard(
+        SurfaceCard(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
           child: TableCalendar<void>(
             firstDay: DateTime.now(),
@@ -350,38 +352,41 @@ class _ScheduleStep extends StatelessWidget {
                   Theme.of(context).textTheme.titleMedium ?? const TextStyle(),
               leftChevronIcon: const Icon(
                 Icons.chevron_left,
-                color: AppColors.lime,
+                color: AppColors.green,
               ),
               rightChevronIcon: const Icon(
                 Icons.chevron_right,
-                color: AppColors.lime,
+                color: AppColors.green,
               ),
             ),
             calendarStyle: CalendarStyle(
               selectedDecoration: const BoxDecoration(
-                color: AppColors.lime,
+                color: AppColors.green,
                 shape: BoxShape.circle,
               ),
               todayDecoration: BoxDecoration(
-                color: AppColors.violet.withValues(alpha: 0.4),
+                color: AppColors.greenDeep.withValues(alpha: 0.4),
                 shape: BoxShape.circle,
               ),
               defaultTextStyle:
                   Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
               weekendTextStyle:
-                  Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: AppColors.textMuted) ??
+                  Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ) ??
                   const TextStyle(),
               outsideTextStyle: const TextStyle(color: Color(0x44FFFFFF)),
             ),
             daysOfWeekStyle: DaysOfWeekStyle(
               weekdayStyle:
-                  Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: AppColors.textMuted) ??
+                  Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ) ??
                   const TextStyle(),
               weekendStyle:
-                  Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: AppColors.textMuted) ??
+                  Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ) ??
                   const TextStyle(),
             ),
             onDaySelected: onDaySelected,
@@ -446,7 +451,7 @@ class _TimeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
+    return SurfaceCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       onTap: onTap,
       child: Column(
@@ -456,7 +461,7 @@ class _TimeTile extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: <Widget>[
-              const Icon(Icons.access_time, size: 18, color: AppColors.lime),
+              const Icon(Icons.access_time, size: 18, color: AppColors.green),
               const SizedBox(width: 8),
               Text(
                 MaterialLocalizations.of(context).formatTimeOfDay(time),
@@ -504,7 +509,7 @@ class _ReviewStep extends ConsumerWidget {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 16),
-        GlassCard(
+        SurfaceCard(
           child: Column(
             children: <Widget>[
               _ReviewRow(label: 'Bike', value: bike.name),
@@ -588,8 +593,8 @@ class _ReviewStep extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 20),
-        GlassCard(
-          glowColor: AppColors.lime.withValues(alpha: 0.35),
+        SurfaceCard(
+          accentColor: AppColors.green.withValues(alpha: 0.35),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -604,14 +609,14 @@ class _ReviewStep extends ConsumerWidget {
                     Text(
                       PriceUtils.format(estimate),
                       style: Theme.of(context).textTheme.displaySmall
-                          ?.copyWith(color: AppColors.lime),
+                          ?.copyWith(color: AppColors.green),
                     ),
                   ],
                 ),
               ),
               const Icon(
                 Icons.receipt_long_outlined,
-                color: AppColors.lime,
+                color: AppColors.green,
                 size: 30,
               ),
             ],
@@ -694,11 +699,11 @@ class _SuccessStep extends StatelessWidget {
             blastDirectionality: BlastDirectionality.explosive,
             shouldLoop: false,
             colors: const <Color>[
-              AppColors.lime,
-              AppColors.aqua,
-              AppColors.violet,
-              AppColors.orange,
-              AppColors.magenta,
+              AppColors.green,
+              AppColors.blue,
+              AppColors.greenDeep,
+              AppColors.greenMint,
+              AppColors.greenMint,
             ],
             numberOfParticles: 26,
             gravity: 0.24,
@@ -713,15 +718,15 @@ class _SuccessStep extends StatelessWidget {
                 height: 104,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.lime.withValues(alpha: 0.14),
+                  color: AppColors.green.withValues(alpha: 0.14),
                   border: Border.all(
-                    color: AppColors.lime.withValues(alpha: 0.5),
+                    color: AppColors.green.withValues(alpha: 0.5),
                   ),
                 ),
                 child: const Icon(
                   Icons.check_rounded,
                   size: 58,
-                  color: AppColors.lime,
+                  color: AppColors.green,
                 ),
               ),
               const SizedBox(height: 24),
@@ -734,11 +739,12 @@ class _SuccessStep extends StatelessWidget {
               Text(
                 'Your ${booking.bookingStatus.label.toLowerCase()} reservation for $bikeName is ready.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: AppColors.textMuted),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(height: 26),
-              GlassCard(
+              SurfaceCard(
                 child: Column(
                   children: <Widget>[
                     _ReviewRow(

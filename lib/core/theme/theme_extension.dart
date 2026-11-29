@@ -1,49 +1,43 @@
 import 'package:flutter/material.dart';
 
+import 'app_colors.dart';
+
 @immutable
 class VeloraThemeExtension extends ThemeExtension<VeloraThemeExtension> {
   const VeloraThemeExtension({
-    required this.brandGradient,
-    required this.sunsetGradient,
-    required this.glassColor,
-    required this.glassBorder,
-    required this.glow,
-    required this.limeGlow,
-    required this.heroGradient,
+    required this.canvasColor,
+    required this.surfaceColor,
+    required this.borderColor,
+    required this.accentSoft,
+    required this.mutedColor,
     required this.cardRadius,
     required this.pillRadius,
   });
 
-  final List<Color> brandGradient;
-  final List<Color> sunsetGradient;
-  final Color glassColor;
-  final Color glassBorder;
-  final Color glow;
-  final Color limeGlow;
-  final LinearGradient heroGradient;
+  final Color canvasColor;
+  final Color surfaceColor;
+  final Color borderColor;
+  final Color accentSoft;
+  final Color mutedColor;
   final double cardRadius;
   final double pillRadius;
 
   @override
   VeloraThemeExtension copyWith({
-    List<Color>? brandGradient,
-    List<Color>? sunsetGradient,
-    Color? glassColor,
-    Color? glassBorder,
-    Color? glow,
-    Color? limeGlow,
-    LinearGradient? heroGradient,
+    Color? canvasColor,
+    Color? surfaceColor,
+    Color? borderColor,
+    Color? accentSoft,
+    Color? mutedColor,
     double? cardRadius,
     double? pillRadius,
   }) {
     return VeloraThemeExtension(
-      brandGradient: brandGradient ?? this.brandGradient,
-      sunsetGradient: sunsetGradient ?? this.sunsetGradient,
-      glassColor: glassColor ?? this.glassColor,
-      glassBorder: glassBorder ?? this.glassBorder,
-      glow: glow ?? this.glow,
-      limeGlow: limeGlow ?? this.limeGlow,
-      heroGradient: heroGradient ?? this.heroGradient,
+      canvasColor: canvasColor ?? this.canvasColor,
+      surfaceColor: surfaceColor ?? this.surfaceColor,
+      borderColor: borderColor ?? this.borderColor,
+      accentSoft: accentSoft ?? this.accentSoft,
+      mutedColor: mutedColor ?? this.mutedColor,
       cardRadius: cardRadius ?? this.cardRadius,
       pillRadius: pillRadius ?? this.pillRadius,
     );
@@ -56,30 +50,28 @@ class VeloraThemeExtension extends ThemeExtension<VeloraThemeExtension> {
   ) {
     if (other is! VeloraThemeExtension) return this;
     return VeloraThemeExtension(
-      brandGradient: _lerpColors(brandGradient, other.brandGradient, t),
-      sunsetGradient: _lerpColors(sunsetGradient, other.sunsetGradient, t),
-      glassColor: Color.lerp(glassColor, other.glassColor, t) ?? glassColor,
-      glassBorder: Color.lerp(glassBorder, other.glassBorder, t) ?? glassBorder,
-      glow: Color.lerp(glow, other.glow, t) ?? glow,
-      limeGlow: Color.lerp(limeGlow, other.limeGlow, t) ?? limeGlow,
-      heroGradient:
-          LinearGradient.lerp(heroGradient, other.heroGradient, t) ??
-          heroGradient,
+      canvasColor: Color.lerp(canvasColor, other.canvasColor, t) ?? canvasColor,
+      surfaceColor:
+          Color.lerp(surfaceColor, other.surfaceColor, t) ?? surfaceColor,
+      borderColor: Color.lerp(borderColor, other.borderColor, t) ?? borderColor,
+      accentSoft: Color.lerp(accentSoft, other.accentSoft, t) ?? accentSoft,
+      mutedColor: Color.lerp(mutedColor, other.mutedColor, t) ?? mutedColor,
       cardRadius: cardRadius + (other.cardRadius - cardRadius) * t,
       pillRadius: pillRadius + (other.pillRadius - pillRadius) * t,
-    );
-  }
-
-  static List<Color> _lerpColors(List<Color> a, List<Color> b, double t) {
-    final length = a.length < b.length ? a.length : b.length;
-    return List<Color>.generate(
-      length,
-      (index) => Color.lerp(a[index], b[index], t) ?? a[index],
-      growable: false,
     );
   }
 }
 
 extension VeloraThemeX on ThemeData {
-  VeloraThemeExtension get velora => extension<VeloraThemeExtension>()!;
+  VeloraThemeExtension get velora =>
+      extension<VeloraThemeExtension>() ??
+      const VeloraThemeExtension(
+        canvasColor: AppColors.lightBlue,
+        surfaceColor: AppColors.white,
+        borderColor: Color(0x1F080B0D),
+        accentSoft: AppColors.greenSoft,
+        mutedColor: AppColors.muted,
+        cardRadius: 20,
+        pillRadius: 999,
+      );
 }

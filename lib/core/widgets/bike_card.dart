@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import 'package:velora_app/core/theme/app_colors.dart';
+import 'package:velora_app/core/theme/theme_extension.dart';
 import 'package:velora_app/core/utils/color_utils.dart';
 import 'package:velora_app/core/utils/motion.dart';
 import 'package:velora_app/core/utils/price_utils.dart';
@@ -28,103 +29,90 @@ class BikeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = ColorUtils.fromHex(bike.palette.firstOrNull);
     final reduced = MotionUtils.reduced(context);
+    final velora = Theme.of(context).velora;
+
     final card = Card(
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(28),
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Hero(
               tag: heroTag ?? 'bike-${bike.id}',
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(28),
-                ),
-                child: SizedBox(
-                  height: compact ? 128 : 170,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: <Widget>[
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: <Color>[
-                              accent.withValues(alpha: 0.25),
-                              AppColors.surfaceRaised,
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                        ),
-                      ),
-                      if (bike.imageUrl != null && bike.imageUrl!.isNotEmpty)
-                        CachedNetworkImage(
-                          imageUrl: bike.imageUrl!,
-                          fit: BoxFit.contain,
-                          placeholder: (_, _) => const Center(
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                          errorWidget: (_, _, _) => const Icon(
-                            Icons.pedal_bike,
-                            size: 64,
-                            color: AppColors.lime,
-                          ),
-                        )
-                      else
-                        Icon(Icons.pedal_bike, size: 72, color: accent),
-                      Positioned(
-                        top: 12,
-                        right: 12,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.midnight.withValues(alpha: 0.62),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            bike.bikeType.label,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: AppColors.textPrimary,
-                                  fontWeight: FontWeight.w700,
+              child: Container(
+                height: compact ? 122 : 164,
+                color: velora.canvasColor,
+                padding: const EdgeInsets.all(12),
+                child: Stack(
+                  children: <Widget>[
+                    Positioned.fill(
+                      child: bike.imageUrl != null && bike.imageUrl!.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl: bike.imageUrl!,
+                              fit: BoxFit.contain,
+                              placeholder: (_, _) => const Center(
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
                                 ),
-                          ),
+                              ),
+                              errorWidget: (_, _, _) => const Icon(
+                                Icons.pedal_bike,
+                                size: 64,
+                                color: AppColors.greenDeep,
+                              ),
+                            )
+                          : Icon(Icons.pedal_bike, size: 68, color: accent),
+                    ),
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 5,
+                        ),
+                        color: AppColors.black,
+                        child: Text(
+                          bike.bikeType.label,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(color: AppColors.lightBlue),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      child: Container(width: 22, height: 3, color: accent),
+                    ),
+                  ],
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
                     bike.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Row(
                     children: <Widget>[
                       Text(
                         '${PriceUtils.format(bike.pricePerHour)}/h',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.lime,
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.greenMint
+                              : AppColors.greenDeep,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const Spacer(),
-                      const Icon(
-                        Icons.arrow_upward,
-                        size: 15,
-                        color: AppColors.textMuted,
-                      ),
                       Text(
                         '${PriceUtils.format(bike.pricePerDay)}/day',
                         style: Theme.of(context).textTheme.bodySmall,
@@ -142,8 +130,8 @@ class BikeCard extends StatelessWidget {
     if (reduced) return card;
     return card
         .animate()
-        .fadeIn(duration: 420.ms, delay: (55 * index).ms)
-        .slideY(begin: 0.06, end: 0, duration: 420.ms, delay: (55 * index).ms);
+        .fadeIn(duration: 320.ms, delay: (40 * index).ms)
+        .slideY(begin: 0.04, end: 0, duration: 320.ms, delay: (40 * index).ms);
   }
 }
 

@@ -37,9 +37,9 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
   static const String _colorBridgeJs = r'''
 (function () {
   function cleanHex(hex) {
-    var value = String(hex || '#C6FF00').replace('#', '');
+    var value = String(hex || '#00C46A').replace('#', '');
     if (value.length === 8) value = value.substring(0, 6);
-    if (value.length !== 6) value = 'C6FF00';
+    if (value.length !== 6) value = '00C46A';
     return value;
   }
 
@@ -165,21 +165,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
     return Scaffold(
       body: Stack(
         children: <Widget>[
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: <Color>[
-                    AppColors.midnight,
-                    Color(0xFF151529),
-                    AppColors.midnight,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-            ),
-          ),
+          const Positioned.fill(child: ColoredBox(color: AppColors.black)),
           asyncBike.when(
             data: (bike) {
               _selectedColor ??= bike.palette.first;
@@ -188,13 +174,13 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                   SliverAppBar(
                     expandedHeight: 390,
                     pinned: true,
-                    backgroundColor: AppColors.midnight,
+                    backgroundColor: AppColors.black,
                     flexibleSpace: FlexibleSpaceBar(
                       background: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 72, 16, 14),
-                        child: GlassCard(
+                        child: SurfaceCard(
                           padding: EdgeInsets.zero,
-                          glowColor: ColorUtils.fromHex(_selectedColor)
+                          accentColor: ColorUtils.fromHex(_selectedColor)
                               .withValues(alpha: 0.35),
                           child: Stack(
                             children: <Widget>[
@@ -204,7 +190,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                   src: bike.modelAsset,
                                   id: 'velora-3d-viewer',
                                   alt: 'Interactive 3D model of ${bike.name}',
-                                  backgroundColor: const Color(0x000B0B14),
+                                  backgroundColor: AppColors.black,
                                   cameraControls: true,
                                   autoRotate: !reduced,
                                   autoRotateDelay: 1200,
@@ -248,7 +234,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.midnight.withValues(
+                                    color: AppColors.black.withValues(
                                       alpha: 0.7,
                                     ),
                                     borderRadius: BorderRadius.circular(999),
@@ -257,7 +243,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                     '3D LIVE VIEW',
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(
-                                          color: AppColors.lime,
+                                          color: AppColors.green,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 1.2,
                                         ),
@@ -306,7 +292,9 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                               bike.description!,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
-                                    color: AppColors.textMuted,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                                     height: 1.55,
                                   ),
                             ),
@@ -335,24 +323,18 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                         shape: BoxShape.circle,
                                         border: Border.all(
                                           color: _selectedColor == color
-                                              ? Colors.white
-                                              : Colors.transparent,
-                                          width: 2,
+                                              ? AppColors.greenMint
+                                              : Colors.white.withValues(
+                                                  alpha: 0.28,
+                                                ),
+                                          width: 2.5,
                                         ),
-                                        boxShadow: <BoxShadow>[
-                                          if (_selectedColor == color)
-                                            BoxShadow(
-                                              color: ColorUtils.fromHex(color)
-                                                  .withValues(alpha: 0.5),
-                                              blurRadius: 18,
-                                              spreadRadius: -4,
-                                            ),
-                                        ],
+                                        boxShadow: null,
                                       ),
                                       child: _selectedColor == color
                                           ? const Icon(
                                               Icons.check,
-                                              color: AppColors.midnight,
+                                              color: AppColors.black,
                                               size: 20,
                                             )
                                           : null,
@@ -385,7 +367,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                               ],
                             ),
                           const SizedBox(height: 26),
-                          GlassCard(
+                          SurfaceCard(
                             padding: const EdgeInsets.all(18),
                             child: Row(
                               children: <Widget>[
@@ -404,7 +386,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                                   child: _PriceBlock(
                                     label: 'Per day',
                                     value: PriceUtils.format(bike.pricePerDay),
-                                    accent: AppColors.aqua,
+                                    accent: AppColors.blue,
                                   ),
                                 ),
                               ],
@@ -448,7 +430,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceRaised.withValues(alpha: 0.96),
+                    color: AppColors.white.withValues(alpha: 0.96),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: const Color(0x33FFFFFF)),
                   ),
@@ -462,7 +444,7 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                             Text(
                               'From ${PriceUtils.format(asyncBike.value!.pricePerHour)}/h',
                               style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(color: AppColors.lime),
+                                  ?.copyWith(color: AppColors.green),
                             ),
                             Text(
                               'No payment required to reserve',
@@ -479,8 +461,8 @@ class _BikeDetailScreenState extends ConsumerState<BikeDetailScreen> {
                         ),
                         label: const Text('Book now'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.lime,
-                          foregroundColor: AppColors.midnight,
+                          backgroundColor: AppColors.green,
+                          foregroundColor: AppColors.black,
                           minimumSize: const Size(150, 52),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(18),
@@ -533,7 +515,7 @@ class _SpecChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0x22FFFFFF)),
       ),
@@ -553,7 +535,7 @@ class _PriceBlock extends StatelessWidget {
   const _PriceBlock({
     required this.label,
     required this.value,
-    this.accent = AppColors.lime,
+    this.accent = AppColors.green,
   });
 
   final String label;

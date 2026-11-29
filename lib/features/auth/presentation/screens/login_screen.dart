@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:velora_app/core/theme/app_colors.dart';
+import 'package:velora_app/core/theme/theme_extension.dart';
 import 'package:velora_app/core/utils/motion.dart';
 import 'package:velora_app/core/utils/validators.dart';
-import 'package:velora_app/core/widgets/glass_card.dart';
-import 'package:velora_app/core/widgets/gradient_background.dart';
+import 'package:velora_app/core/widgets/auth_layout.dart';
 import 'package:velora_app/core/widgets/toast.dart';
 import 'package:velora_app/core/widgets/v_button.dart';
 import 'package:velora_app/core/widgets/v_text_field.dart';
@@ -51,99 +52,103 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (error != null) showVeloraToast(context, error, error: true);
   }
 
+  Future<void> _requestPasswordReset() async {
+    final uri = Uri.parse(
+      'mailto:support@velora.com?subject=VELORA%20password%20reset',
+    );
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+        return;
+      }
+    } catch (_) {
+      // Fall through to the device-level message below.
+    }
+    if (!mounted) return;
+    showVeloraToast(
+      context,
+      'No email app is available on this device.',
+      error: true,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(authControllerProvider);
     final reduced = MotionUtils.reduced(context);
-    return Scaffold(
-      body: GradientBackground(
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
-              child: Form(
+
+    return VeloraAuthLayout(
+      header: const VeloraAuthHeader(
+        eyebrow: 'Welcome back',
+        title: 'Your next ride\nstarts here.',
+        subtitle: 'Sign in to book, track and ride VELORA bikes.',
+        step: '01 / 02',
+      ),
+      sheet:
+          Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const Icon(
-                          Icons.pedal_bike_rounded,
-                          size: 64,
-                          color: AppColors.lime,
-                        )
-                        .animate()
-                        .fadeIn(duration: reduced ? Duration.zero : 400.ms)
-                        .scale(delay: reduced ? Duration.zero : 120.ms),
+                    const VeloraAuthSectionLabel(
+                      label: 'Secure sign in',
+                      trailing: 'MEMBERS ONLY',
+                    ),
+                    const SizedBox(height: 20),
+                    VTextField(
+                      label: 'Email address',
+                      controller: _email,
+                      hint: 'rider@velora.com',
+                      prefixIcon: Icons.alternate_email_rounded,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const <String>[AutofillHints.email],
+                      validator: Validators.email,
+                    ),
                     const SizedBox(height: 16),
-                    Text(
-                      'Welcome back',
-                      style: Theme.of(context).textTheme.displaySmall,
+                    VTextField(
+                      label: 'Password',
+                      controller: _password,
+                      hint: 'At least 8 characters',
+                      prefixIcon: Icons.lock_outline_rounded,
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const <String>[AutofillHints.password],
+                      validator: Validators.password,
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Sign in to continue your ride.',
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: AppColors.textMuted),
-                    ),
-                    const SizedBox(height: 26),
-                    GlassCard(
-                      child: Column(
-                        children: <Widget>[
-                          VTextField(
-                            label: 'Email',
-                            controller: _email,
-                            hint: 'rider@velora.com',
-                            prefixIcon: Icons.email_outlined,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            autofillHints: const <String>[AutofillHints.email],
-                            validator: Validators.email,
+                    const SizedBox(height: 10),
+                    Row(
+                      children: <Widget>[
+                        _RememberToggle(
+                          value: _remember,
+                          onChanged: (value) =>
+                              setState(() => _remember = value),
+                        ),
+                        const Spacer(),
+                        TextButton(
+                          onPressed: _requestPasswordReset,
+                          style: TextButton.styleFrom(
+                            foregroundColor:
+                                Theme.of(context).brightness == Brightness.dark
+                                ? AppColors.greenMint
+                                : AppColors.greenDeep,
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
-                          const SizedBox(height: 16),
-                          VTextField(
-                            label: 'Password',
-                            controller: _password,
-                            hint: 'At least 8 characters',
-                            prefixIcon: Icons.lock_outline,
-                            obscureText: true,
-                            textInputAction: TextInputAction.done,
-                            autofillHints: const <String>[
-                              AutofillHints.password,
-                            ],
-                            validator: Validators.password,
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: <Widget>[
-                              Checkbox(
-                                value: _remember,
-                                onChanged: (value) =>
-                                    setState(() => _remember = value ?? false),
-                                side: const BorderSide(
-                                  color: AppColors.textMuted,
+                          child: Text(
+                            'Forgot password?',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12.5,
                                 ),
-                                checkColor: AppColors.midnight,
-                                fillColor: WidgetStateProperty.resolveWith(
-                                  (states) =>
-                                      states.contains(WidgetState.selected)
-                                      ? AppColors.lime
-                                      : Colors.transparent,
-                                ),
-                              ),
-                              Text(
-                                'Remember me',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    if (state.error != null) ...<Widget>[
-                      const SizedBox(height: 14),
-                      _ErrorBanner(message: state.error!),
-                    ],
-                    const SizedBox(height: 24),
+                    VeloraAuthErrorBanner(message: state.error),
+                    const SizedBox(height: 14),
                     VButton(
                       label: 'Sign in',
                       icon: Icons.arrow_forward_rounded,
@@ -151,50 +156,72 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onPressed: _submit,
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          'New to VELORA?',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        TextButton(
-                          onPressed: () => context.go('/register'),
-                          child: const Text('Create account'),
-                        ),
-                      ],
+                    Text(
+                      'By continuing, you agree to VELORA’s Terms of Service and Privacy Policy.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(fontSize: 11.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 20),
+                    VeloraAuthAccountLink(
+                      prompt: 'New to VELORA?',
+                      action: 'Create an account',
+                      onTap: () => context.go('/register'),
                     ),
                   ],
                 ),
+              )
+              .animate()
+              .fadeIn(duration: reduced ? Duration.zero : 300.ms)
+              .slideY(
+                begin: reduced ? 0 : 0.02,
+                end: 0,
+                duration: reduced ? Duration.zero : 300.ms,
               ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message});
+class _RememberToggle extends StatelessWidget {
+  const _RememberToggle({required this.value, required this.onChanged});
 
-  final String message;
+  final bool value;
+  final ValueChanged<bool> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.error.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
-      ),
+    final velora = Theme.of(context).velora;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => onChanged(!value),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const Icon(Icons.error_outline, color: AppColors.error, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(message, style: Theme.of(context).textTheme.bodySmall),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              color: value ? AppColors.green : Colors.transparent,
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(
+                color: value ? AppColors.green : velora.mutedColor,
+                width: 1.5,
+              ),
+            ),
+            child: value
+                ? const Icon(
+                    Icons.check_rounded,
+                    size: 13,
+                    color: AppColors.black,
+                  )
+                : null,
+          ),
+          const SizedBox(width: 9),
+          Text(
+            'Keep me signed in',
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
         ],
       ),

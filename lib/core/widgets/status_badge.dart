@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:velora_app/core/theme/app_colors.dart';
+import 'package:velora_app/core/theme/theme_extension.dart';
 import 'package:velora_app/features/booking/domain/models/booking.dart';
 
 class StatusBadge extends StatelessWidget {
@@ -10,30 +11,39 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = switch (status) {
-      BookingStatus.pending => (AppColors.warning, Icons.schedule),
-      BookingStatus.confirmed => (AppColors.aqua, Icons.check_circle_outline),
-      BookingStatus.active => (AppColors.lime, Icons.flash_on),
-      BookingStatus.completed => (AppColors.success, Icons.task_alt),
-      BookingStatus.cancelled => (AppColors.error, Icons.cancel_outlined),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dotColor = switch (status) {
+      BookingStatus.pending =>
+        isDark ? AppColors.warningOnDark : AppColors.warning,
+      BookingStatus.confirmed => isDark ? AppColors.blue : AppColors.blueDeep,
+      BookingStatus.active =>
+        isDark ? AppColors.greenMint : AppColors.greenDeep,
+      BookingStatus.completed =>
+        isDark ? AppColors.successOnDark : AppColors.success,
+      BookingStatus.cancelled =>
+        isDark ? AppColors.errorOnDark : AppColors.error,
     };
+    final velora = Theme.of(context).velora;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
-        color: colors.$1.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: colors.$1.withValues(alpha: 0.42)),
+        color: velora.canvasColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: velora.borderColor),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(colors.$2, size: 13, color: colors.$1),
-          const SizedBox(width: 5),
+          Container(width: 7, height: 7, color: dotColor),
+          const SizedBox(width: 7),
           Text(
             status.label,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: colors.$1, fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: velora.mutedColor,
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
+            ),
           ),
         ],
       ),

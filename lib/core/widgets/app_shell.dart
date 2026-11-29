@@ -23,7 +23,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: GradientBackground(child: child),
+      body: AppCanvas(child: child),
       bottomSheet: bottomBar,
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: VBottomNav(currentIndex: navIndex, onTap: onNavTap),

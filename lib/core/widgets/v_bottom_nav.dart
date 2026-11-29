@@ -31,21 +31,14 @@ class VBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      minimum: const EdgeInsets.only(bottom: 10),
+      minimum: const EdgeInsets.only(bottom: 12),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
         decoration: BoxDecoration(
-          color: AppColors.surfaceRaised.withValues(alpha: 0.92),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: const Color(0x33FFFFFF)),
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: AppColors.midnight.withValues(alpha: 0.55),
-              blurRadius: 24,
-              offset: const Offset(0, 10),
-            ),
-          ],
+          color: AppColors.black,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.blue.withValues(alpha: 0.18)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -82,37 +75,38 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final activeColor = selected ? AppColors.greenMint : AppColors.mutedOnDark;
     return InkWell(
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(14),
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: selected
-              ? AppColors.lime.withValues(alpha: 0.16)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(999),
+          color: selected ? AppColors.green.withValues(alpha: 0.10) : null,
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            AnimatedScale(
-              scale: selected ? 1.12 : 1,
-              duration: const Duration(milliseconds: 220),
-              child: Icon(
-                icon,
-                size: 21,
-                color: selected ? AppColors.lime : AppColors.textMuted,
-              ),
-            ),
+            Icon(icon, size: 21, color: activeColor),
             const SizedBox(height: 3),
             Text(
               label,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: selected ? AppColors.lime : AppColors.textMuted,
+                color: activeColor,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 10,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              width: selected ? 16 : 0,
+              height: 3,
+              decoration: BoxDecoration(
+                color: AppColors.green,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
           ],

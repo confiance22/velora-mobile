@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:velora_app/core/providers/app_providers.dart';
 import 'package:velora_app/core/router/app_router.dart';
+import 'package:velora_app/core/theme/app_colors.dart';
 import 'package:velora_app/core/theme/app_theme.dart';
 import 'package:velora_app/core/widgets/offline_banner.dart';
 
@@ -16,14 +17,6 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF0B0B14),
-      systemNavigationBarIconBrightness: Brightness.light,
-    ),
-  );
 
   runApp(const ProviderScope(child: VeloraApp()));
 }
@@ -48,6 +41,21 @@ class _VeloraAppState extends ConsumerState<VeloraApp> {
   Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
     final media = MediaQuery.of(context);
+    final dark = switch (themeMode) {
+      ThemeMode.dark => true,
+      ThemeMode.light => false,
+      ThemeMode.system => media.platformBrightness == Brightness.dark,
+    };
+
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: AppColors.black,
+        systemNavigationBarIconBrightness: Brightness.light,
+      ),
+    );
+
     final scaledMedia = media.copyWith(
       textScaler: media.textScaler.clamp(
         minScaleFactor: 0.85,

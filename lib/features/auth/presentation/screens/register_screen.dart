@@ -3,11 +3,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:velora_app/core/theme/app_colors.dart';
 import 'package:velora_app/core/utils/motion.dart';
 import 'package:velora_app/core/utils/validators.dart';
-import 'package:velora_app/core/widgets/glass_card.dart';
-import 'package:velora_app/core/widgets/gradient_background.dart';
+import 'package:velora_app/core/widgets/auth_layout.dart';
 import 'package:velora_app/core/widgets/toast.dart';
 import 'package:velora_app/core/widgets/v_button.dart';
 import 'package:velora_app/core/widgets/v_text_field.dart';
@@ -60,117 +58,101 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(authControllerProvider);
     final reduced = MotionUtils.reduced(context);
-    return Scaffold(
-      body: GradientBackground(
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
-              child: Form(
+
+    return VeloraAuthLayout(
+      header: VeloraAuthHeader(
+        eyebrow: 'New rider',
+        title: 'Make it\nofficial.',
+        subtitle: 'Create your account and unlock the whole fleet.',
+        step: '02 / 02',
+        onBack: () => context.go('/login'),
+      ),
+      sheet:
+          Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    IconButton(
-                      onPressed: () => context.go('/login'),
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      alignment: Alignment.centerLeft,
+                    const VeloraAuthSectionLabel(
+                      label: 'Rider details',
+                      trailing: 'ALL FIELDS REQUIRED',
                     ),
-                    Text(
-                      'Create account',
-                      style: Theme.of(context).textTheme.displaySmall,
+                    const SizedBox(height: 20),
+                    VTextField(
+                      label: 'Full name',
+                      controller: _name,
+                      hint: 'Ada Rider',
+                      prefixIcon: Icons.person_outline_rounded,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const <String>[AutofillHints.name],
+                      validator: Validators.name,
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Join the ride in under a minute.',
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: AppColors.textMuted),
+                    const SizedBox(height: 14),
+                    VTextField(
+                      label: 'Email address',
+                      controller: _email,
+                      hint: 'rider@velora.com',
+                      prefixIcon: Icons.alternate_email_rounded,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const <String>[AutofillHints.email],
+                      validator: Validators.email,
                     ),
-                    const SizedBox(height: 22),
-                    GlassCard(
-                      child: Column(
-                        children: <Widget>[
-                          VTextField(
-                            label: 'Full name',
-                            controller: _name,
-                            hint: 'Ada Rider',
-                            prefixIcon: Icons.person_outline,
-                            textInputAction: TextInputAction.next,
-                            autofillHints: const <String>[AutofillHints.name],
-                            validator: Validators.name,
-                          ),
-                          const SizedBox(height: 14),
-                          VTextField(
-                            label: 'Email',
-                            controller: _email,
-                            hint: 'rider@velora.com',
-                            prefixIcon: Icons.email_outlined,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            autofillHints: const <String>[AutofillHints.email],
-                            validator: Validators.email,
-                          ),
-                          const SizedBox(height: 14),
-                          VTextField(
-                            label: 'Phone',
-                            controller: _phone,
-                            hint: '+1 555 010 2030',
-                            prefixIcon: Icons.phone_outlined,
-                            keyboardType: TextInputType.phone,
-                            textInputAction: TextInputAction.next,
-                            autofillHints: const <String>[
-                              AutofillHints.telephoneNumber,
-                            ],
-                            validator: Validators.phone,
-                          ),
-                          const SizedBox(height: 14),
-                          VTextField(
-                            label: 'Password',
-                            controller: _password,
-                            hint: 'At least 8 characters',
-                            prefixIcon: Icons.lock_outline,
-                            obscureText: true,
-                            textInputAction: TextInputAction.done,
-                            autofillHints: const <String>[
-                              AutofillHints.newPassword,
-                            ],
-                            validator: Validators.password,
-                          ),
-                        ],
-                      ),
+                    const SizedBox(height: 14),
+                    VTextField(
+                      label: 'Phone number',
+                      controller: _phone,
+                      hint: '+1 555 010 2030',
+                      prefixIcon: Icons.phone_outlined,
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const <String>[
+                        AutofillHints.telephoneNumber,
+                      ],
+                      validator: Validators.phone,
                     ),
-                    if (state.error != null) ...<Widget>[
-                      const SizedBox(height: 14),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.error.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.4),
-                          ),
-                        ),
-                        child: Text(
-                          state.error!,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: AppColors.error),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 14),
+                    VTextField(
+                      label: 'Password',
+                      controller: _password,
+                      hint: 'At least 8 characters',
+                      prefixIcon: Icons.lock_outline_rounded,
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const <String>[AutofillHints.newPassword],
+                      validator: Validators.password,
+                    ),
+                    VeloraAuthErrorBanner(message: state.error),
+                    const SizedBox(height: 16),
                     VButton(
                       label: 'Create account',
                       icon: Icons.arrow_forward_rounded,
                       loading: state.isLoading,
                       onPressed: _submit,
                     ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'By creating an account, you agree to VELORA’s Terms of Service and Privacy Policy.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(fontSize: 11.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 20),
+                    VeloraAuthAccountLink(
+                      prompt: 'Already a rider?',
+                      action: 'Sign in',
+                      onTap: () => context.go('/login'),
+                    ),
                   ],
                 ),
+              )
+              .animate()
+              .fadeIn(duration: reduced ? Duration.zero : 300.ms)
+              .slideY(
+                begin: reduced ? 0 : 0.02,
+                end: 0,
+                duration: reduced ? Duration.zero : 300.ms,
               ),
-            ),
-          ),
-        ),
-      ).animate().fadeIn(duration: reduced ? Duration.zero : 350.ms),
     );
   }
 }

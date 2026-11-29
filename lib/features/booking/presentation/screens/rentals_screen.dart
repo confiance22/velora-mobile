@@ -120,8 +120,9 @@ class _RentalsScreenState extends ConsumerState<RentalsScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'Every ride, past and upcoming.',
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: AppColors.textMuted),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -140,7 +141,7 @@ class _RentalsScreenState extends ConsumerState<RentalsScreen> {
                       label: Text(_tabs[index]),
                       selected: _tab == index,
                       showCheckmark: false,
-                      selectedColor: AppColors.lime.withValues(alpha: 0.2),
+                      selectedColor: AppColors.green.withValues(alpha: 0.2),
                       onSelected: (_) {
                         unawaited(HapticFeedback.selectionClick());
                         setState(() => _tab = index);
@@ -246,10 +247,10 @@ class _RentalCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.lime.withValues(alpha: 0.12),
+                  color: AppColors.green.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.pedal_bike, color: AppColors.lime),
+                child: const Icon(Icons.pedal_bike, color: AppColors.green),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -273,7 +274,11 @@ class _RentalCard extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: <Widget>[
-              const Icon(Icons.schedule, size: 16, color: AppColors.textMuted),
+              Icon(
+                Icons.schedule,
+                size: 16,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -289,7 +294,7 @@ class _RentalCard extends StatelessWidget {
               Text(
                 PriceUtils.format(booking.totalPrice),
                 style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(color: AppColors.lime),
+                    ?.copyWith(color: AppColors.green),
               ),
               const Spacer(),
               if (onCancel != null)
@@ -337,8 +342,9 @@ class _CancelSheet extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Booking #${booking.id} will be cancelled. This cannot be undone from the app.',
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: AppColors.textMuted),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 22),
             Row(

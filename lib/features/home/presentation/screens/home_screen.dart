@@ -67,14 +67,7 @@ class HomeScreen extends ConsumerWidget {
               flexibleSpace: FlexibleSpaceBar(
                 background: DecoratedBox(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: <Color>[
-                        AppColors.violet.withValues(alpha: 0.32),
-                        Colors.transparent,
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: Theme.of(context).colorScheme.secondaryContainer,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(22, 54, 22, 18),
@@ -85,7 +78,7 @@ class HomeScreen extends ConsumerWidget {
                           _greeting(),
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                                color: AppColors.lime,
+                                color: AppColors.green,
                                 letterSpacing: 2,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -98,7 +91,11 @@ class HomeScreen extends ConsumerWidget {
                         Text(
                           'ready to ride?',
                           style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(color: AppColors.textMuted),
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
                         ),
                       ],
                     ),
@@ -231,12 +228,12 @@ class HomeScreen extends ConsumerWidget {
                       ('03', 'Ride', Icons.flash_on_rounded),
                     ])
                       Expanded(
-                        child: GlassCard(
+                        child: SurfaceCard(
                           margin: const EdgeInsets.only(right: 8),
                           padding: const EdgeInsets.all(14),
                           child: Column(
                             children: <Widget>[
-                              Icon(step.$3, color: AppColors.lime, size: 22),
+                              Icon(step.$3, color: AppColors.green, size: 22),
                               const SizedBox(height: 8),
                               Text(
                                 step.$1,
@@ -288,10 +285,10 @@ class _FeaturedBikeCard extends StatelessWidget {
     final accent = ColorUtils.fromHex(bike.palette.firstOrNull);
     final card = Container(
       margin: const EdgeInsets.symmetric(horizontal: 8),
-      child: GlassCard(
+      child: SurfaceCard(
         padding: EdgeInsets.zero,
         onTap: onTap,
-        glowColor: accent.withValues(alpha: 0.4),
+        accentColor: accent.withValues(alpha: 0.4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -317,13 +314,13 @@ class _FeaturedBikeCard extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.lime,
+                        color: AppColors.green,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         'FEATURED',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.midnight,
+                          color: AppColors.black,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1,
                         ),
@@ -358,7 +355,7 @@ class _FeaturedBikeCard extends StatelessWidget {
                   ),
                   const Icon(
                     Icons.arrow_forward_rounded,
-                    color: AppColors.lime,
+                    color: AppColors.green,
                   ),
                 ],
               ),
@@ -390,7 +387,7 @@ class _QuickFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ActionChip(
-      avatar: Icon(icon, size: 17, color: AppColors.lime),
+      avatar: Icon(icon, size: 17, color: AppColors.green),
       label: Text(label),
       onPressed: onTap,
     );
@@ -442,9 +439,9 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
     final seconds = (totalSeconds % 60).toString().padLeft(2, '0');
     final countdown = '$hours:$minutes:$seconds';
 
-    return GlassCard(
+    return SurfaceCard(
       padding: const EdgeInsets.all(18),
-      glowColor: AppColors.lime.withValues(alpha: 0.3),
+      accentColor: AppColors.green.withValues(alpha: 0.3),
       onTap: () => context.go('/rentals'),
       child: Row(
         children: <Widget>[
@@ -452,12 +449,12 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: AppColors.lime.withValues(alpha: 0.14),
+              color: AppColors.green.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(
               active ? Icons.flash_on : Icons.schedule,
-              color: AppColors.lime,
+              color: AppColors.green,
             ),
           ),
           const SizedBox(width: 14),
@@ -486,7 +483,7 @@ class _ActiveRentalCardState extends State<ActiveRentalCard> {
           Text(
             countdown,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.lime,
+              color: AppColors.green,
               fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),

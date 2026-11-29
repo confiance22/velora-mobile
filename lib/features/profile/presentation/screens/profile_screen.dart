@@ -47,7 +47,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.lightBlue,
         title: Text(
           'Sign out?',
           style: Theme.of(dialogContext).textTheme.titleLarge,
@@ -112,8 +112,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'Your VELORA account and preferences.',
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: AppColors.textMuted),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -122,16 +123,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: GlassCard(
-                  glowColor: AppColors.violet.withValues(alpha: 0.32),
+                child: SurfaceCard(
+                  accentColor: AppColors.greenDeep.withValues(alpha: 0.32),
                   child: user == null
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            const Icon(
+                            Icon(
                               Icons.person_off_outlined,
                               size: 44,
-                              color: AppColors.textMuted,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                             ),
                             const SizedBox(height: 14),
                             Text(
@@ -149,7 +152,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           children: <Widget>[
                             CircleAvatar(
                               radius: 38,
-                              backgroundColor: AppColors.lime.withValues(
+                              backgroundColor: AppColors.green.withValues(
                                 alpha: 0.16,
                               ),
                               child: Text(
@@ -159,7 +162,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                           .substring(0, 1)
                                           .toUpperCase(),
                                 style: Theme.of(context).textTheme.displaySmall
-                                    ?.copyWith(color: AppColors.lime),
+                                    ?.copyWith(color: AppColors.green),
                               ),
                             ),
                             const SizedBox(height: 14),
@@ -171,7 +174,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             Text(
                               user.email,
                               style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: AppColors.textMuted),
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
                             ),
                             const SizedBox(height: 18),
                             _ProfileField(
@@ -208,14 +215,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                child: GlassCard(
+                child: SurfaceCard(
                   child: Column(
                     children: <Widget>[
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         secondary: const Icon(
                           Icons.dark_mode_outlined,
-                          color: AppColors.aqua,
+                          color: AppColors.blue,
                         ),
                         title: const Text('Dark appearance'),
                         subtitle: const Text('Luxury midnight theme'),
@@ -231,7 +238,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(
                           Icons.system_update,
-                          color: AppColors.lime,
+                          color: AppColors.green,
                         ),
                         title: const Text('App updates'),
                         subtitle: const Text('Open the latest Android release'),
@@ -246,7 +253,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                child: GlassCard(
+                child: SurfaceCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -312,7 +319,11 @@ class _ProfileField extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: <Widget>[
-          Icon(icon, size: 18, color: AppColors.textMuted),
+          Icon(
+            icon,
+            size: 18,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
           const SizedBox(width: 10),
           SizedBox(
             width: 72,
@@ -351,8 +362,9 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: AppColors.textMuted),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],

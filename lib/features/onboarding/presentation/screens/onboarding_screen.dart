@@ -29,19 +29,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Find your ride',
       body: 'Explore city, mountain and electric bikes with live availability and transparent pricing.',
       icon: Icons.pedal_bike_rounded,
-      color: AppColors.lime,
+      color: AppColors.green,
     ),
     _Slide(
       title: 'Book in seconds',
       body: 'Pick your hours, see the final estimate, and confirm. The server always confirms the price.',
       icon: Icons.bolt_rounded,
-      color: AppColors.aqua,
+      color: AppColors.blue,
     ),
     _Slide(
       title: 'Ride electric',
       body: 'Unlock premium bikes, manage every rental, and cancel before your ride starts.',
-      icon: Icons.auto_awesome_rounded,
-      color: AppColors.violet,
+      icon: Icons.flash_on_rounded,
+      color: AppColors.greenDeep,
     ),
   ];
 
@@ -62,7 +62,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final reduced = MotionUtils.reduced(context);
     return Scaffold(
-      body: GradientBackground(
+      body: AppCanvas(
         child: SafeArea(
           child: Column(
             children: <Widget>[
@@ -95,8 +95,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       height: 8,
                       decoration: BoxDecoration(
                         color: i == _page
-                            ? AppColors.lime
-                            : AppColors.textMuted.withValues(alpha: 0.4),
+                            ? AppColors.green
+                            : Theme.of(context).colorScheme.onSurfaceVariant
+                                  .withValues(alpha: 0.4),
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),
@@ -167,24 +168,32 @@ class _OnboardingPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           RepaintBoundary(
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: <Widget>[
-                    Container(
-                      width: 260,
-                      height: 260,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: <Color>[
-                            slide.color.withValues(alpha: 0.32),
-                            slide.color.withValues(alpha: 0),
-                          ],
+                child: Container(
+                  width: 220,
+                  height: 220,
+                  decoration: BoxDecoration(
+                    color: slide.color.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      color: slide.color.withValues(alpha: 0.42),
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      const Positioned(
+                        top: 18,
+                        left: 18,
+                        child: SizedBox(
+                          width: 22,
+                          height: 3,
+                          child: ColoredBox(color: AppColors.green),
                         ),
                       ),
-                    ),
-                    Icon(slide.icon, size: 152, color: slide.color),
-                  ],
+                      Icon(slide.icon, size: 116, color: slide.color),
+                    ],
+                  ),
                 ),
               )
               .animate(
@@ -210,8 +219,10 @@ class _OnboardingPage extends StatelessWidget {
           Text(
             slide.body,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: AppColors.textMuted, height: 1.5),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              height: 1.5,
+            ),
           ).animate().fadeIn(
             duration: reduced ? Duration.zero : 500.ms,
             delay: 120.ms,

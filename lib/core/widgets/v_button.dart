@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:velora_app/core/theme/app_colors.dart';
-import 'package:velora_app/core/utils/motion.dart';
+import 'package:velora_app/core/theme/theme_extension.dart';
 
 class VButton extends StatelessWidget {
   const VButton({
@@ -16,7 +16,7 @@ class VButton extends StatelessWidget {
     this.primary = true,
     this.expanded = true,
     this.color,
-    this.height = 56,
+    this.height = 54,
   });
 
   final String label;
@@ -31,41 +31,34 @@ class VButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
+    final velora = Theme.of(context).velora;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final background =
-        color ?? (primary ? AppColors.lime : AppColors.surfaceRaised);
-    final foreground = primary ? AppColors.midnight : AppColors.textPrimary;
-    final reduced = MotionUtils.reduced(context);
+        color ??
+        (primary
+            ? AppColors.green
+            : (isDark ? const Color(0xFF10181D) : AppColors.white));
+    final foreground = color != null
+        ? AppColors.white
+        : (primary
+              ? AppColors.black
+              : (isDark ? AppColors.white : AppColors.black));
 
     final child = SizedBox(
       height: height,
       width: expanded ? double.infinity : null,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18),
-          gradient: primary
-              ? LinearGradient(
-                  colors: <Color>[
-                    background,
-                    primary ? AppColors.aqua : background,
-                  ],
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                )
+          color: enabled ? background : velora.borderColor,
+          borderRadius: BorderRadius.circular(12),
+          border: color == null && !primary
+              ? Border.all(color: velora.borderColor)
               : null,
-          color: primary ? null : background,
-          boxShadow: <BoxShadow>[
-            if (enabled && primary)
-              BoxShadow(
-                color: AppColors.lime.withValues(alpha: reduced ? 0.14 : 0.28),
-                blurRadius: reduced ? 8 : 24,
-                spreadRadius: -6,
-              ),
-          ],
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             onTap: enabled
                 ? () {
                     unawaited(HapticFeedback.mediumImpact());
@@ -86,7 +79,7 @@ class VButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         if (icon != null) ...<Widget>[
-                          Icon(icon, size: 19, color: foreground),
+                          Icon(icon, size: 18, color: foreground),
                           const SizedBox(width: 10),
                         ],
                         Text(
@@ -102,6 +95,6 @@ class VButton extends StatelessWidget {
       ),
     );
 
-    return Opacity(opacity: enabled ? 1 : 0.55, child: child);
+    return Opacity(opacity: enabled ? 1 : 0.5, child: child);
   }
 }

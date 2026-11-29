@@ -107,7 +107,7 @@ class _FleetScreenState extends ConsumerState<FleetScreen> {
                     Text(
                       'City • Mountain • Electric',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textMuted,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         letterSpacing: 1.4,
                       ),
                     ),
@@ -318,7 +318,7 @@ class _FilterChip extends StatelessWidget {
         selected: selected,
         onSelected: (_) => onTap(),
         showCheckmark: false,
-        selectedColor: AppColors.lime.withValues(alpha: 0.2),
+        selectedColor: AppColors.green.withValues(alpha: 0.2),
       ),
     );
   }
@@ -362,10 +362,10 @@ class _FleetFilterSheetState extends State<FleetFilterSheet> {
   late TextEditingController _search;
 
   static const List<String> _colors = <String>[
-    '#C6FF00',
-    '#00E5FF',
-    '#7C3AED',
-    '#FF5A1F',
+    '#00C46A',
+    '#8ED8FF',
+    '#007A46',
+    '#5CE29A',
   ];
 
   @override
