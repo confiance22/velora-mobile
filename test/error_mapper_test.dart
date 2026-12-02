@@ -33,15 +33,7 @@ void main() {
       ]) {
         final requestOptions = RequestOptions(path: '/probe');
         final AppException error = mapDioException(
-          DioException(
-            requestOptions: requestOptions,
-            type: type,
-            response: Response<Object?>(
-              requestOptions: requestOptions,
-              statusCode: 500,
-              data: <String, dynamic>{'message': 'ignored'},
-            ),
-          ),
+          DioException(requestOptions: requestOptions, type: type),
         );
 
         expect(error.isNetwork, isTrue, reason: 'type: $type');
@@ -50,6 +42,24 @@ void main() {
           'No connection. Check your internet and try again.',
         );
       }
+    });
+
+    test('treats any response as online even for a timeout type', () {
+      final requestOptions = RequestOptions(path: '/probe');
+      final AppException error = mapDioException(
+        DioException(
+          requestOptions: requestOptions,
+          type: DioExceptionType.receiveTimeout,
+          response: Response<Object?>(
+            requestOptions: requestOptions,
+            statusCode: 200,
+            data: <String, dynamic>{'message': 'ok'},
+          ),
+        ),
+      );
+
+      expect(error.isNetwork, isFalse);
+      expect(error.status, 200);
     });
 
     test('maps an underlying SocketException to a network exception', () {

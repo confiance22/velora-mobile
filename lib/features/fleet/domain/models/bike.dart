@@ -33,19 +33,19 @@ extension BikeX on Bike {
 
   bool get isAvailable => status.toUpperCase() == 'AVAILABLE';
 
-  String get modelAsset {
-    final value = modelUrl?.trim();
-    if (value == null || value.isEmpty) return 'assets/models/city.glb';
-    final name = value.split(RegExp(r'[\\/]')).last;
-    if (!name.toLowerCase().endsWith('.glb')) return 'assets/models/city.glb';
-    final lower = name.toLowerCase();
-    if (lower.contains('mountain')) return 'assets/models/mountain.glb';
-    if (lower.contains('electric')) return 'assets/models/electric.glb';
-    return 'assets/models/city.glb';
-  }
+  /// The live detail viewer always uses the single bundled VELORA model.
+  /// `modelUrl` remains part of the API payload but no longer selects a
+  /// network-fetched asset.
+  String get modelAsset => 'assets/models/velora.glb';
 
   List<String> get palette {
     if (colorOptions.isNotEmpty) return colorOptions;
-    return const <String>['#00C46A', '#8ED8FF', '#007A46', '#5CE29A'];
+    return const <String>[
+      '#5CC8FF',
+      '#F3F9FF',
+      '#2CA9F0',
+      '#0C86CC',
+      '#05080B',
+    ];
   }
 }

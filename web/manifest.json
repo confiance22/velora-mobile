@@ -1,0 +1,35 @@
+{
+    "name": "VELORA",
+    "short_name": "VELORA",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#05080B",
+    "theme_color": "#05080B",
+    "description": "Premium city, mountain and electric bike rentals, booked in seconds.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

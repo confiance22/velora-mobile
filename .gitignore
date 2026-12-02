@@ -54,3 +54,13 @@ app.*.map.json
 
 # Local Android SDK configuration
 /android/local.properties
+/android/build/
+
+# Generated verification captures
+/screenshots/
+
+# Local render tooling dependencies
+/tools/render/node_modules/
+
+# One-off model backups
+/assets/models/*.orig.glb

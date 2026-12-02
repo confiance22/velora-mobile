@@ -1,11 +1,12 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
-import 'package:velora_app/core/theme/theme_extension.dart';
+import 'package:velora_app/core/widgets/vel_text_field.dart';
 
-class VTextField extends StatefulWidget {
+export 'package:velora_app/core/widgets/vel_text_field.dart'
+    show VelTextField, VelInputLock;
+
+/// Source-compatible wrapper around [VelTextField] for older call sites.
+class VTextField extends StatelessWidget {
   const VTextField({
     super.key,
     required this.label,
@@ -19,6 +20,10 @@ class VTextField extends StatefulWidget {
     this.autofillHints,
     this.maxLines = 1,
     this.enabled = true,
+    this.onChanged,
+    this.onSubmitted,
+    this.focusNode,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final String label;
@@ -32,60 +37,28 @@ class VTextField extends StatefulWidget {
   final List<String>? autofillHints;
   final int maxLines;
   final bool enabled;
-
-  @override
-  State<VTextField> createState() => _VTextFieldState();
-}
-
-class _VTextFieldState extends State<VTextField> {
-  bool _visible = false;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final FocusNode? focusNode;
+  final TextCapitalization textCapitalization;
 
   @override
   Widget build(BuildContext context) {
-    final isPassword = widget.obscureText;
-    final obscure = isPassword && !_visible;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          widget.label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).velora.mutedColor,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: widget.controller,
-          obscureText: obscure,
-          keyboardType: widget.keyboardType,
-          textInputAction: widget.textInputAction,
-          validator: widget.validator,
-          autofillHints: widget.autofillHints,
-          maxLines: widget.maxLines,
-          enabled: widget.enabled,
-          style: Theme.of(context).textTheme.bodyLarge,
-          decoration: InputDecoration(
-            hintText: widget.hint,
-            prefixIcon: widget.prefixIcon == null
-                ? null
-                : Icon(widget.prefixIcon, size: 20),
-            suffixIcon: isPassword
-                ? IconButton(
-                    tooltip: obscure ? 'Show password' : 'Hide password',
-                    icon: Icon(
-                      obscure ? Icons.visibility_off : Icons.visibility,
-                      size: 20,
-                    ),
-                    onPressed: () {
-                      unawaited(HapticFeedback.selectionClick());
-                      setState(() => _visible = !_visible);
-                    },
-                  )
-                : null,
-          ),
-        ),
-      ],
+    return VelTextField(
+      label: label,
+      controller: controller,
+      hint: hint,
+      prefixIcon: prefixIcon,
+      obscureText: obscureText,
+      keyboardType: maxLines > 1 ? TextInputType.multiline : keyboardType,
+      textInputAction: textInputAction,
+      validator: validator,
+      autofillHints: autofillHints,
+      enabled: enabled,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      focusNode: focusNode,
+      textCapitalization: textCapitalization,
     );
   }
 }

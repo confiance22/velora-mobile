@@ -1,6 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:velora_app/core/screens/not_found_screen.dart';
+import 'package:velora_app/core/utils/motion.dart';
 import 'package:velora_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:velora_app/features/auth/presentation/screens/register_screen.dart';
 import 'package:velora_app/features/booking/presentation/screens/booking_screen.dart';
@@ -19,69 +21,108 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/',
       name: 'splash',
-      builder: (context, state) => const SplashScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const SplashScreen()),
     ),
     GoRoute(
       path: '/onboarding',
       name: 'onboarding',
-      builder: (context, state) => const OnboardingScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const OnboardingScreen()),
     ),
     GoRoute(
       path: '/login',
       name: 'login',
-      builder: (context, state) => const LoginScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const LoginScreen()),
     ),
     GoRoute(
       path: '/register',
       name: 'register',
-      builder: (context, state) => const RegisterScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const RegisterScreen()),
     ),
     GoRoute(
       path: '/home',
       name: 'home',
-      builder: (context, state) => const HomeScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const HomeScreen()),
     ),
     GoRoute(
       path: '/fleet',
       name: 'fleet',
-      builder: (context, state) => const FleetScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const FleetScreen()),
     ),
     GoRoute(
       path: '/bike/:id',
       name: 'bike-detail',
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
-        if (id <= 0) return const NotFoundScreen();
-        return BikeDetailScreen(bikeId: id);
+        return _fadePage(
+          context,
+          state,
+          id <= 0 ? const NotFoundScreen() : BikeDetailScreen(bikeId: id),
+        );
       },
     ),
     GoRoute(
       path: '/book/:id',
       name: 'book',
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
-        if (id <= 0) return const NotFoundScreen();
-        return BookingScreen(bikeId: id);
+        return _fadePage(
+          context,
+          state,
+          id <= 0 ? const NotFoundScreen() : BookingScreen(bikeId: id),
+        );
       },
     ),
     GoRoute(
       path: '/rentals',
       name: 'rentals',
-      builder: (context, state) => const RentalsScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const RentalsScreen()),
     ),
     GoRoute(
       path: '/profile',
       name: 'profile',
-      builder: (context, state) => const ProfileScreen(),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, const ProfileScreen()),
     ),
     GoRoute(
       path: '/404',
       name: 'not-found',
-      builder: (context, state) => NotFoundScreen(path: state.uri.toString()),
+      pageBuilder: (context, state) =>
+          _fadePage(context, state, NotFoundScreen(path: state.uri.toString())),
     ),
   ],
-  errorBuilder: (context, state) => NotFoundScreen(path: state.uri.toString()),
+  errorPageBuilder: (context, state) =>
+      _fadePage(context, state, NotFoundScreen(path: state.uri.toString())),
 );
+
+CustomTransitionPage<void> _fadePage(
+  BuildContext context,
+  GoRouterState state,
+  Widget child,
+) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    opaque: true,
+    transitionDuration: VelMotion.standard,
+    reverseTransitionDuration: VelMotion.fast,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      if (VelMotion.reduced(context)) return child;
+      final fade = CurvedAnimation(parent: animation, curve: VelMotion.curve);
+      final scale = Tween<double>(begin: 0.985, end: 1).animate(fade);
+      return FadeTransition(
+        opacity: fade,
+        child: ScaleTransition(scale: scale, child: child),
+      );
+    },
+  );
+}
 
 void goToLogin() {
   try {

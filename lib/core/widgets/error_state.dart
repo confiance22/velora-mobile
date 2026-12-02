@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:velora_app/core/widgets/empty_state.dart';
 
@@ -17,11 +18,12 @@ class ErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EmptyState(
-      icon: Icons.wifi_off_rounded,
+      icon: PhosphorIconsRegular.cloudSlash,
       title: title,
       message: message,
       actionLabel: 'Try again',
       onAction: onRetry,
+      tone: EmptyTone.error,
     );
   }
 }

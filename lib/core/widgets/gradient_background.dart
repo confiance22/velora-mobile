@@ -3,40 +3,46 @@ import 'package:flutter/material.dart';
 import 'package:velora_app/core/theme/app_colors.dart';
 import 'package:velora_app/core/theme/theme_extension.dart';
 
-/// Flat VELORA canvas.
-///
-/// No blobs, no gradients, no blur. The small corner marks are deliberate
-/// wayfinding details that give the screen a fixed orientation.
+/// The VELORA canvas: an ice gradient in light mode and a deep ink field with
+/// two faint sky glows in dark mode.
 class AppCanvas extends StatelessWidget {
   const AppCanvas({super.key, required this.child, this.showMarks = true});
 
   final Widget child;
+
+  /// Retained for source compatibility; the corner marks are gone.
   final bool showMarks;
 
   @override
   Widget build(BuildContext context) {
     final velora = Theme.of(context).velora;
-    final markColor = Theme.of(context).brightness == Brightness.dark
-        ? AppColors.accentOnDark
-        : AppColors.black;
+    final dark = velora.isDark;
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: velora.canvasColor),
+      decoration: BoxDecoration(gradient: velora.canvasGradient),
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          if (showMarks) ...<Widget>[
-            Positioned(
-              top: 0,
-              left: 0,
-              child: Container(width: 4, height: 44, color: markColor),
+          Positioned(
+            top: -150,
+            right: -110,
+            child: _Glow(
+              size: 380,
+              color: (dark ? AppColors.sky400 : AppColors.sky400).withValues(
+                alpha: dark ? 0.14 : 0.35,
+              ),
             ),
-            Positioned(
-              top: 18,
-              right: 18,
-              child: Container(width: 10, height: 10, color: markColor),
+          ),
+          Positioned(
+            bottom: -170,
+            left: -140,
+            child: _Glow(
+              size: 420,
+              color: (dark ? AppColors.sky600 : AppColors.white).withValues(
+                alpha: dark ? 0.1 : 0.7,
+              ),
             ),
-          ],
+          ),
           child,
         ],
       ),
@@ -44,7 +50,25 @@ class AppCanvas extends StatelessWidget {
   }
 }
 
-/// Kept as a compatibility name while call sites migrate to [AppCanvas].
-class GradientBackground extends AppCanvas {
-  const GradientBackground({super.key, required super.child});
+class _Glow extends StatelessWidget {
+  const _Glow({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: <Color>[color, color.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+    );
+  }
 }

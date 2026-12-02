@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -13,10 +14,12 @@ Future<void> main() async {
   final bindings = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: bindings);
 
-  await SystemChrome.setPreferredOrientations(<DeviceOrientation>[
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  if (!kIsWeb) {
+    await SystemChrome.setPreferredOrientations(<DeviceOrientation>[
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
 
   runApp(const ProviderScope(child: VeloraApp()));
 }
@@ -47,14 +50,16 @@ class _VeloraAppState extends ConsumerState<VeloraApp> {
       ThemeMode.system => media.platformBrightness == Brightness.dark,
     };
 
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor: AppColors.black,
-        systemNavigationBarIconBrightness: Brightness.light,
-      ),
-    );
+    if (!kIsWeb) {
+      SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+          systemNavigationBarColor: AppColors.black,
+          systemNavigationBarIconBrightness: Brightness.light,
+        ),
+      );
+    }
 
     final scaledMedia = media.copyWith(
       textScaler: media.textScaler.clamp(
@@ -73,15 +78,10 @@ class _VeloraAppState extends ConsumerState<VeloraApp> {
         themeMode: themeMode,
         routerConfig: appRouter,
         builder: (context, child) {
-          return Stack(
+          return Column(
             children: <Widget>[
-              child ?? const SizedBox.shrink(),
-              const Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: OfflineBanner(),
-              ),
+              const OfflineBanner(),
+              Expanded(child: child ?? const SizedBox.shrink()),
             ],
           );
         },

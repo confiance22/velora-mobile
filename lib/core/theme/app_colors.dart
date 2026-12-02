@@ -1,34 +1,66 @@
 import 'package:flutter/material.dart';
 
-/// VELORA's visual system.
+/// VELORA's brand palette.
 ///
-/// The palette is intentionally narrow: black structure, white space and
-/// light-blue surfaces. Blue is used only as a functional accent for focus,
-/// selection and links. Semantic colors are kept separate so errors never
-/// compete with the brand surfaces.
+/// Ice, white and ink with a single sky accent. Semantic colours are reserved
+/// for status only.
 class AppColors {
   const AppColors._();
 
-  static const Color black = Color(0xFF080B0D);
+  // Core brand.
+  static const Color ink = Color(0xFF05080B);
   static const Color white = Color(0xFFFFFFFF);
 
-  static const Color lightBlue = Color(0xFFE3F4FF);
-  static const Color blue = Color(0xFF8ED8FF);
-  static const Color blueDeep = Color(0xFF2FA8E0);
+  // Light canvas.
+  static const Color iceTop = Color(0xFFF3F9FF);
+  static const Color iceBottom = Color(0xFFDCEEFF);
 
-  /// Functional accent. Strong enough for text and focus states on white.
-  static const Color accent = Color(0xFF2FA8E0);
-  static const Color accentDeep = Color(0xFF0D7EAE);
-  static const Color accentOnDark = Color(0xFF8ED8FF);
-  static const Color accentSoft = Color(0xFFE3F4FF);
+  // Sky accent ramp.
+  static const Color sky100 = Color(0xFFDCF0FF);
+  static const Color sky200 = Color(0xFFB9E4FF);
+  static const Color sky300 = Color(0xFF8AD6FF);
+  static const Color sky400 = Color(0xFF5CC8FF);
+  static const Color sky500 = Color(0xFF2CA9F0);
+  static const Color sky600 = Color(0xFF0C86CC);
+  static const Color sky700 = Color(0xFF09699F);
 
-  static const Color muted = Color(0xFF5C7180);
-  static const Color mutedOnDark = Color(0xFFA9C3D2);
+  // Dark materials.
+  static const Color darkCanvas = Color(0xFF05080B);
+  static const Color darkSurface = Color(0xFF0E141A);
+  static const Color darkRaised = Color(0xFF141C24);
 
-  static const Color success = Color(0xFF2FA8E0);
-  static const Color successOnDark = Color(0xFF8ED8FF);
-  static const Color warning = Color(0xFF2FA8E0);
-  static const Color warningOnDark = Color(0xFF8ED8FF);
-  static const Color error = Color(0xFFC9372C);
-  static const Color errorOnDark = Color(0xFFFF8A80);
+  // Text.
+  static const Color textLight = Color(0xFF05080B);
+  static const Color textSecondaryLight = Color(0xFF4B5B6B);
+  static const Color textDark = Color(0xFFF4F9FF);
+  static const Color textSecondaryDark = Color(0xFF9BB0C2);
+
+  // Semantic.
+  static const Color success = Color(0xFF16C784);
+  static const Color warning = Color(0xFFF5A524);
+  static const Color danger = Color(0xFFF0443A);
+
+  // Hairlines.
+  static const Color hairlineLight = Color(0x1405080B);
+  static const Color hairlineDark = Color(0x14F4F9FF);
+
+  // ---------------------------------------------------------------------------
+  // Compatibility aliases used by presentation code during the migration.
+  // New code should use the tokens above.
+  // ---------------------------------------------------------------------------
+
+  static const Color black = ink;
+  static const Color lightBlue = iceBottom;
+  static const Color blue = sky300;
+  static const Color blueDeep = sky600;
+  static const Color accent = sky500;
+  static const Color accentDeep = sky600;
+  static const Color accentOnDark = sky400;
+  static const Color accentSoft = sky100;
+  static const Color muted = textSecondaryLight;
+  static const Color mutedOnDark = textSecondaryDark;
+  static const Color successOnDark = success;
+  static const Color warningOnDark = warning;
+  static const Color error = danger;
+  static const Color errorOnDark = danger;
 }

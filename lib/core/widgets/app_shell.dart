@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:velora_app/core/theme/theme_extension.dart';
+import 'package:velora_app/core/widgets/floating_nav_bar.dart';
 import 'package:velora_app/core/widgets/gradient_background.dart';
-import 'package:velora_app/core/widgets/v_bottom_nav.dart';
 
+/// The shared shell for the four tab screens.
 class AppShell extends StatelessWidget {
   const AppShell({
     super.key,
@@ -21,12 +23,18 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final velora = Theme.of(context).velora;
+
     return Scaffold(
       extendBody: true,
+      backgroundColor: velora.canvasTop,
       body: AppCanvas(child: child),
-      bottomSheet: bottomBar,
       floatingActionButton: floatingActionButton,
-      bottomNavigationBar: VBottomNav(currentIndex: navIndex, onTap: onNavTap),
+      bottomSheet: bottomBar,
+      bottomNavigationBar: FloatingNavBar(
+        currentIndex: navIndex,
+        onTap: onNavTap,
+      ),
     );
   }
 }

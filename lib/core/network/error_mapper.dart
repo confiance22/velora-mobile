@@ -48,6 +48,9 @@ AppException mapDioException(DioException error) {
 }
 
 bool _isNetworkError(DioException error) {
+  // A server response of any status proves the connection is alive. Only a
+  // failure before a response arrived is a connectivity failure.
+  if (error.response != null) return false;
   return error.type == DioExceptionType.connectionTimeout ||
       error.type == DioExceptionType.sendTimeout ||
       error.type == DioExceptionType.receiveTimeout ||

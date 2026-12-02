@@ -32,7 +32,7 @@ class ThemeModeController extends StateNotifier<ThemeMode> {
   Future<void> load() async {
     final value = await _storage.read(AppStorage.themeKey);
     state = switch (value) {
-      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
       'system' => ThemeMode.system,
       _ => ThemeMode.light,
     };

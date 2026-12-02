@@ -73,4 +73,25 @@ void main() {
       expect(Validators.name('a' * 120), isNull);
     });
   });
+
+  group('Validators.normalizeEmail', () {
+    test('trims and lowercases addresses before a backend call', () {
+      expect(
+        Validators.normalizeEmail('  Rider@VELORA.COM  '),
+        'rider@velora.com',
+      );
+      expect(Validators.normalizeEmail('rider@velora.com'), 'rider@velora.com');
+    });
+  });
+
+  group('Validators.passwordStrength', () {
+    test('scores empty, short, fair, good and strong passwords', () {
+      expect(Validators.passwordStrength(null), 0);
+      expect(Validators.passwordStrength(''), 0);
+      expect(Validators.passwordStrength('short'), 1);
+      expect(Validators.passwordStrength('12345678'), 2);
+      expect(Validators.passwordStrength('Rider123'), 3);
+      expect(Validators.passwordStrength('Rider@123456'), 4);
+    });
+  });
 }
